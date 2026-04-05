@@ -1,0 +1,29 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/folio-web:$COMMIT_SHA', '.']
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/folio-web:$COMMIT_SHA']
+
+  # Deploy container image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'folio-web'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/folio-web:$COMMIT_SHA'
+      - '--region'
+      - 'us-central1'
+      - '--allow-unauthenticated'
+      - '--min-instances'
+      - '0' # Configured for cost-efficiency as requested
+      - '--cpu-boost' # Enable CPU boost for fast cold starts
+      # - '--set-secrets' # Placeholder for FIREBASE_ADMIN_CREDENTIALS
+      # - 'FIREBASE_ADMIN_CREDENTIALS=firebase-admin-key:latest'
+
+images:
+  - 'gcr.io/$PROJECT_ID/folio-web:$COMMIT_SHA'
