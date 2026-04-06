@@ -1,7 +1,22 @@
 import React from "react";
 import { TopAppBar } from "@/components/layout/TopAppBar";
+import { getPostcardById, getUserProfile } from "@/lib/firebase/service";
+import { notFound } from "next/navigation";
 
-export default function PostcardCommentsPage() {
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function PostcardCommentsPage({ params }: PageProps) {
+  const { id } = await params;
+  const postcard = await getPostcardById(id);
+
+  if (!postcard) {
+    notFound();
+  }
+
+  const creator = await getUserProfile(postcard.creatorId);
+
   return (
     <>
       <TopAppBar />
@@ -13,24 +28,24 @@ export default function PostcardCommentsPage() {
             <div className="w-full h-full relative overflow-hidden group">
               <img
                 className="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700"
-                alt="Dreamy morning view of Arashiyama Bamboo Grove with soft sunlight filtering through tall green bamboo stalks in Kyoto, Japan"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxTsoYA56QUze-uzQasPivKneengRfZttqndryPPocseEHkVUOpUPyfNCUtYkOM2VxF3oh-XChEWe0fske-5ZFh-xC6din3UTRuEiuop_FYMkSU3ICC5HGWYdn41PGdcsoF-N9452G6IVRy08b1yIt4Ihk7wgDf5gs63tzzn6uSKoY_F20RHjBZOEZF_cSG5YIsnJY7hqnYeSlyHLZ1I7-cjJf2wV6P5MXd9NVBUZkJY9N0Lmszre1ZNNo9IBjdeFUJlum8ozTzmsu"
+                alt={postcard.content}
+                src={postcard.imageUrl}
               />
               {/* Digital Postmark */}
               <div className="absolute top-4 right-4 md:top-8 md:right-8 opacity-40 transform rotate-12 select-none pointer-events-none">
                 <div className="border-2 border-secondary rounded-full p-2 text-[10px] uppercase tracking-tighter text-secondary font-serif flex flex-col items-center leading-none">
-                  <span>Arashiyama</span>
-                  <span className="font-bold">2024</span>
+                  <span>{postcard.location.split(",")[0]}</span>
+                  <span className="font-bold">{postcard.atmosphere}</span>
                 </div>
               </div>
             </div>
             <div className="mt-6 md:mt-8 flex justify-between items-end">
               <div>
                 <h2 className="font-serif text-2xl text-on-surface leading-tight italic">
-                  Morning at Arashiyama
+                  {postcard.title}
                 </h2>
                 <p className="font-sans text-xs text-on-surface-variant tracking-widest mt-1">
-                  KYOTO, JAPAN • OCTOBER 12
+                  {postcard.location.toUpperCase()} • {postcard.category.toUpperCase()}
                 </p>
               </div>
               <span className="material-symbols-outlined text-secondary opacity-30 text-4xl transform -rotate-12 cursor-pointer hover:opacity-100 transition-opacity">
@@ -44,89 +59,46 @@ export default function PostcardCommentsPage() {
         <section className="w-full md:w-[420px] bg-surface flex flex-col border-l border-outline-variant/15 flex-shrink-0">
           <div className="p-8 border-b border-outline-variant/10">
             <h1 className="font-serif text-3xl font-light italic">
-              Comments & Reflections
+              Postcard Archive
             </h1>
             <p className="font-sans text-xs text-on-surface-variant uppercase tracking-[0.2em] mt-2">
-              Correspondence Archival
+              Correspondence from {creator?.displayName || "The Curator"}
             </p>
           </div>
 
           <div className="flex-1 overflow-y-auto p-8 space-y-10 custom-scrollbar">
-            {/* Comment 1: Elena Vance */}
+            {/* Original content as a featured "curator note" */}
             <article className="relative">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-secondary-container">
                   <img
-                    alt="Elena Vance"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu7nrxSkpSMwqY37RGn_N5tIfZv19ks7U_LoLWTcMeKNBdyOOCSkxJrez0-juCPKZgVmoaaPUXIpKlF1o41_HEn7UU4bqsR9l5RK9cbccbaEtJzh60gurY-pEV95sIj4fr8_aI3vUAtZbK9X7i7S_7bakiuBN7AdU9lDergilBQevjVIuOkr9-TBzMkwi67ijL4RrUSJIGBHOu2UHo3WET9aoSrYJ0rXK7hyIa4hSTPKYNIUX7MYBMyUd5epATfPfreWAKlWdtUMst"
+                    alt={creator?.displayName}
+                    src={creator?.photoURL || "https://lh3.googleusercontent.com/a/default-user=s120-c"}
                   />
                 </div>
                 <div className="flex-1">
                   <div className="flex justify-between items-baseline mb-2">
                     <h3 className="font-sans font-semibold text-sm text-on-surface tracking-wide">
-                      Elena Vance
+                      {creator?.displayName}
                     </h3>
                     <span className="text-[10px] text-outline uppercase tracking-widest font-sans">
-                      2h ago
+                      Curator
                     </span>
                   </div>
                   <p className="font-serif text-base leading-relaxed text-on-surface-variant italic">
-                    &quot;There is a particular kind of silence in these woods that feels ancient. You&apos;ve captured that silver light perfectly—the way it seems to hang suspended between the stalks.&quot;
+                    &quot;{postcard.content}&quot;
                   </p>
-                  <div className="mt-4 flex items-center gap-4">
-                    <button className="flex items-center gap-1 text-[11px] text-outline font-sans tracking-wide hover:text-secondary transition-colors">
-                      <span className="material-symbols-outlined text-sm">favorite</span>{" "}
-                      12
-                    </button>
-                    <button className="text-[11px] text-outline font-sans tracking-wide hover:text-secondary transition-colors">
-                      Reply
-                    </button>
-                  </div>
                 </div>
               </div>
             </article>
 
-            {/* Comment 2: Marcus Thorne */}
-            <article className="relative">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-primary-container">
-                  <img
-                    alt="Marcus Thorne"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQfcZmgYIaZhzrdxF4CXgHhlGpXAJoFTETbHNTAtJTDNVRVAhfDpAq9whotJTQnmtj-PlenvGX102CJqgzEarAFslGZLCa3bRF_ZKmhxVjlYkIYqaDG4P8FKlwhD3s-WNCAJj0taXGbUWWNhiMkY--RuMYzQcU74PHQMl0l6_sLmEkzAuIF9D4fqcGhoB6A16F3WM3ghdaUioDUWT68XA4B9vjr7k5WFdnNfxTUYo6VTmKMNVq4tvSOc7xjar-u96LlqmxRS2EGsED"
-                  />
-                </div>
-                <div className="flex-1">
-                  <div className="flex justify-between items-baseline mb-2">
-                    <h3 className="font-sans font-semibold text-sm text-on-surface tracking-wide">
-                      Marcus Thorne
-                    </h3>
-                    <span className="text-[10px] text-outline uppercase tracking-widest font-sans">
-                      5h ago
-                    </span>
-                  </div>
-                  <p className="font-serif text-base leading-relaxed text-on-surface-variant italic">
-                    &quot;This reminds me of the journal entries from Basho. Minimalist, yet heavy with intent. The composition creates such a strong vertical tension.&quot;
-                  </p>
-                  <div className="mt-4 flex items-center gap-4">
-                    <button className="flex items-center gap-1 text-[11px] text-outline font-sans tracking-wide hover:text-secondary transition-colors">
-                      <span className="material-symbols-outlined text-sm">favorite</span>{" "}
-                      8
-                    </button>
-                    <button className="text-[11px] text-outline font-sans tracking-wide hover:text-secondary transition-colors">
-                      Reply
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            {/* Empty Space for quiet feel */}
+            {/* Placeholder for comments since they aren't in the DB yet */}
             <div className="py-12 flex flex-col items-center justify-center opacity-40 pointer-events-none text-outline">
               <span className="material-symbols-outlined text-4xl mb-2">
                 history_edu
               </span>
               <p className="text-[10px] uppercase tracking-[0.4em] font-sans">
-                End of Correspondence
+                No reflections found
               </p>
             </div>
           </div>
