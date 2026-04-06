@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { verifyAndFetchFolio } from "@/lib/firebase/admin";
-import { GlassNav } from "@/components/layout/GlassNav";
-import { Postcard } from "@/components/ui/Postcard";
+import { TopAppBar } from "@/components/layout/TopAppBar";
+import { PostcardItem } from "@/components/postcard/PostcardItem";
 import { MusicPill } from "@/components/ui/MusicPill";
 
 // In Next.js 15 App router, params are available as a Promise
@@ -21,7 +21,7 @@ export default async function GuestFolioPage({
 
   return (
     <div className="min-h-screen bg-surface flex flex-col font-sans text-on-surface">
-      <GlassNav />
+      <TopAppBar />
       {/* 
         The Glass & Gradient Rule used for nested interactive layers.
         We provide a large wide margin to let the content breathe.
@@ -42,11 +42,16 @@ export default async function GuestFolioPage({
           {folioData.postcards.map((post) => (
              <div key={post.id} className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start">
                  <div className="md:col-span-8">
-                   <Postcard
+                   <PostcardItem
+                     id={post.id}
                      title={post.title}
-                     content={post.content}
-                     dateStr={post.dateStr}
-                     imageUrl={post.imageUrl}
+                     excerpt={post.content}
+                     date={post.dateStr}
+                     imageSrc={post.imageUrl || "https://lh3.googleusercontent.com/aida-public/AB6AXuAC4Yv8g-B0R7S4x2z4u--p4121mIeW1a7l58zBscO7EwW_WjPZ8E-L-N6jH4156-I9Z3mXszZ6Yl_1nF3W-H7O6-yq3HjH-z_-F-_pXg7g1tV-b4Q-0J4pI9-k7_F6q_6KqGkCqJ4XyHlQzF1_A0O5oXWQQg"}
+                     imageAlt={post.title}
+                     category="Memory"
+                     aspectRatio="aspect-[4/3]"
+                     colSpan="col-span-12"
                    />
                  </div>
                  {/* Postcard Comments (Web) - Using Glassmorphism and stacking surface-containers */}

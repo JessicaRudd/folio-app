@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-dim": "#4f5635",
+                    "on-secondary": "#ecfdef",
+                    "on-background": "#2d3432",
+                    "inverse-surface": "#0c0f0e",
+                    "primary": "#5f5e5e",
+                    "on-surface-variant": "#5a605e",
+                    "on-primary": "#faf7f6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#3f3f3f",
+                    "on-tertiary-fixed-variant": "#626a47",
+                    "error": "#9f403d",
+                    "tertiary": "#5b6240",
+                    "surface-variant": "#dee4e0",
+                    "secondary-fixed": "#d6e7d9",
+                    "primary-container": "#e4e2e1",
+                    "on-error": "#fff7f6",
+                    "surface": "#f9f9f7",
+                    "surface-container": "#ecefec",
+                    "surface-dim": "#d4dcd8",
+                    "primary-dim": "#535252",
+                    "primary-fixed": "#e4e2e1",
+                    "outline": "#767c79",
+                    "on-secondary-container": "#46554b",
+                    "outline-variant": "#adb3b0",
+                    "on-surface": "#2d3432",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "on-tertiary": "#f5fdd1",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary-container": "#585f3d",
+                    "secondary": "#536358",
+                    "surface-container-highest": "#dee4e0",
+                    "surface-container-high": "#e5e9e6",
+                    "tertiary-fixed": "#f0f8cb",
+                    "on-secondary-fixed-variant": "#505f55",
+                    "on-secondary-fixed": "#344339",
+                    "surface-container-low": "#f2f4f2",
+                    "inverse-on-surface": "#9c9d9b",
+                    "inverse-primary": "#ffffff",
+                    "secondary-dim": "#48574c",
+                    "on-primary-container": "#525151",
+                    "surface-bright": "#f9f9f7",
+                    "tertiary-container": "#f0f8cb",
+                    "background": "#f9f9f7",
+                    "primary-fixed-dim": "#d6d4d3",
+                    "on-error-container": "#752121",
+                    "error-dim": "#4e0309",
+                    "on-tertiary-fixed": "#464d2c",
+                    "secondary-fixed-dim": "#c8d9cb",
+                    "secondary-container": "#d6e7d9",
+                    "error-container": "#fe8983",
+                    "tertiary-fixed-dim": "#e2eabe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .postcard-shadow {
+            box-shadow: 0 24px 48px -12px rgba(45, 52, 50, 0.08);
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container">
+<!-- SideNavBar Component -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f9f9f7] dark:bg-stone-950 flex flex-col py-10 px-8 h-full z-50">
+<div class="text-3xl font-serif italic text-[#2C2C2C] dark:text-stone-100 mb-8">Folio</div>
+<div class="flex flex-col gap-y-6">
+<a class="flex items-center gap-3 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-medium">Explore</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-medium">Notifications</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 text-[#2C2C2C] dark:text-white font-bold border-r-2 border-[#2C2C2C] dark:border-white pr-4 scale 0.98x transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-medium">Create</span>
+</a>
+</div>
+<div class="mt-auto">
+<p class="text-xs uppercase tracking-widest text-outline opacity-50 font-semibold">Digital Ephemera</p>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Component -->
+<header class="docked full-width top-0 sticky z-40 bg-[#f9f9f7]/80 dark:bg-stone-950/80 backdrop-blur-xl flex justify-between items-center px-12 py-6">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-outline transition-all w-64" placeholder="Search archive..." type="text"/>
+</div>
+</div>
+<h1 class="font-headline text-2xl font-bold tracking-tight text-[#2C2C2C] dark:text-stone-100">Drafting Postcard</h1>
+<div class="flex items-center gap-4 text-[#2C2C2C] dark:text-stone-100">
+<button class="hover:opacity-70 transition-opacity p-2">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+<button class="hover:opacity-70 transition-opacity p-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="bg-on-background text-surface px-6 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-all">Publish</button>
+</div>
+</header>
+<!-- Entry Content -->
+<div class="px-12 py-12 max-w-7xl mx-auto">
+<div class="grid grid-cols-12 gap-12">
+<!-- Left: Asymmetric Postcard Preview -->
+<div class="col-span-12 lg:col-span-7">
+<div class="bg-surface-container-low rounded-xl overflow-hidden postcard-shadow relative group">
+<!-- Postmark Decoration -->
+<div class="absolute top-8 right-8 z-10 pointer-events-none opacity-40 -rotate-6">
+<div class="border-2 border-secondary rounded-full w-20 h-20 flex items-center justify-center text-secondary font-headline italic font-bold">
+                                PARIS
+                            </div>
+</div>
+<!-- Image Canvas -->
+<div class="aspect-[4/5] bg-surface-dim relative">
+<img class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700" data-alt="Dreamy wide angle shot of Parisian street architecture in soft morning mist with golden sunlight hitting stone buildings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbafAGqKr-bmYJaezsMt_8OEUU-oBPwrAwxvbsoS_4wYhJVjibZGtIsZFlBWcbXOnWY5Qoo06oB--JjH1r5ZMoMFXiySXcL1R6Nu7nz-N-m5ac9HnYjxRkliRoWvIwbeosbCJUc-qblQi7q4XyMfrtl90BAuoONehIJ4TGU6jw3A9iwfzXUusGNsZ9khJWkdOHvylRtyqpVtghxDwCjukJX6uZCe89lTo8bDHK1KELnmvdqxQu2GogpGfeE-JT7N91-9xkC3RU7Hl8"/>
+<!-- Floating Location Badge -->
+<div class="absolute bottom-6 left-6 flex items-center gap-2 bg-surface/90 glass-effect px-4 py-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="location_on">location_on</span>
+<span class="text-xs font-medium tracking-wide text-on-surface">Le Marais, 3rd Arr.</span>
+</div>
+</div>
+<!-- Caption Overlay (Preview) -->
+<div class="p-10 bg-surface">
+<p class="font-headline text-3xl leading-relaxed text-on-surface italic mb-4">
+                                "The light here feels like a quiet conversation between the stones and the sky..."
+                            </p>
+<div class="flex items-center gap-4 border-t border-outline-variant/10 pt-6">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-on-secondary-container" data-icon="music_note">music_note</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-tighter">Listening to: Clair de Lune • Debussy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Editorial Controls -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-10">
+<!-- Caption Editor -->
+<section class="space-y-6">
+<label class="font-headline text-4xl text-on-surface-variant font-extralight block">The Narrative</label>
+<div class="relative">
+<textarea class="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-on-background transition-colors resize-none font-headline text-2xl leading-relaxed p-0 placeholder:text-surface-dim text-on-surface" placeholder="Write your digital ephemera..." rows="6"></textarea>
+<div class="mt-2 text-right">
+<span class="text-[10px] uppercase tracking-widest text-outline">Journal Entry 042</span>
+</div>
+</div>
+</section>
+<!-- Location Tagging -->
+<section class="p-8 bg-surface-container-low rounded-xl space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-semibold uppercase tracking-widest text-on-surface">Location Tag</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="near_me">near_me</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="map">map</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-medium w-full" type="text" value="Le Marais, Paris"/>
+</div>
+</section>
+<!-- Music Search (Apple Music Integration UI) -->
+<section class="p-8 bg-surface-container-low rounded-xl space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-semibold uppercase tracking-widest text-on-surface">Atmosphere</h3>
+<span class="material-symbols-outlined text-[#FA2D48]" data-icon="music_note" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-3 px-4 text-sm border-none focus:ring-1 focus:ring-outline-variant" placeholder="Find a soundtrack..." type="text"/>
+</div>
+<!-- Results List -->
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-highest transition-colors rounded-lg cursor-pointer group">
+<div class="w-12 h-12 bg-on-background rounded-sm overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Album art with minimalist classical aesthetic, muted tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcaEykay-G11v8COkfrOBRR9dEC6oP848USrltVV-IlF5w2CBnjgxYznDn58WJVia1CcwlVcm7S0uRx53Cxe4M3Fg5NEdYJkSUQzoQCxtQMXcRf1_admtielsyPAobN43ymI1VcAazpceAVrdTnbxuCzyoL2rnIi200-qnYWms3G6hkqNhhkQv34kPcbliWf5Uv0XUd-6-IgLcxr_OnS6kYeebo5T7wUVOpbmCs1wJyKj_LGjmUan69QRyInRHUWdCatd7Z-LFvjuG"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate text-on-surface">Clair de Lune</p>
+<p class="text-xs text-outline truncate">Claude Debussy</p>
+</div>
+<span class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-highest transition-colors rounded-lg cursor-pointer group">
+<div class="w-12 h-12 bg-on-background rounded-sm overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Jazz album cover with dark moody atmosphere and golden highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9b2R93wIr1jTdP9Uf3NuRVxDIuN5xMueSUKSBH9pbpCJTmbVksYleDlZDcGm1tPYkwKtKh0_MaPbdTY9SsG7QP2A2hayEPrj7htrv_8-QWr4t-_8QTqFJWT9Ty1dw7S_IUiva3dQpw21275yy3GJdm4oNZrg-zOsBcrj8Lxuci7PZipaf2Be4vSpIj_zPxf-mnTyPlfbEO_TzHtq4D6v8nX3W21uAfHqBWnfwApWJ7vW0m2Rtd1JDhc2csJRnKVUJ2OOJYGFUtRt6"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate text-on-surface">Parisian Thoroughfare</p>
+<p class="text-xs text-outline truncate">Bud Powell</p>
+</div>
+<span class="material-symbols-outlined text-outline opacity-0" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="grid grid-cols-2 gap-4 mt-auto pt-6">
+<button class="flex items-center justify-center gap-2 border-b-2 border-outline-variant/20 py-4 text-sm font-medium hover:border-on-background transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                            Save Draft
+                        </button>
+<button class="flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container py-4 rounded-xl text-sm font-medium hover:brightness-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="collections">collections</span>
+                            Add to Archive
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Stamp Floating (Bottom Left) -->
+<div class="fixed bottom-12 left-12 z-50 pointer-events-none select-none">
+<div class="rotate-12 opacity-20 filter grayscale">
+<div class="w-32 h-32 rounded-full border-4 border-dashed border-on-surface flex items-center justify-center p-2">
+<div class="border-2 border-on-surface rounded-full w-full h-full flex flex-col items-center justify-center text-center">
+<span class="text-[8px] font-bold tracking-[0.2em] uppercase">Authentic Digital</span>
+<span class="font-headline italic text-sm">Folio</span>
+<span class="text-[8px] font-bold tracking-[0.2em] uppercase">Archive</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

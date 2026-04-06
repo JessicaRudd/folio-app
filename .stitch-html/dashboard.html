@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Folio | Creator Dashboard</title>
+<!-- Google Fonts: Newsreader (Serif) & Inter (Sans) -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-dim": "#4f5635",
+                    "on-secondary": "#ecfdef",
+                    "on-background": "#2d3432",
+                    "inverse-surface": "#0c0f0e",
+                    "primary": "#5f5e5e",
+                    "on-surface-variant": "#5a605e",
+                    "on-primary": "#faf7f6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#3f3f3f",
+                    "on-tertiary-fixed-variant": "#626a47",
+                    "error": "#9f403d",
+                    "tertiary": "#5b6240",
+                    "surface-variant": "#dee4e0",
+                    "secondary-fixed": "#d6e7d9",
+                    "primary-container": "#e4e2e1",
+                    "on-error": "#fff7f6",
+                    "surface": "#f9f9f7",
+                    "surface-container": "#ecefec",
+                    "surface-dim": "#d4dcd8",
+                    "primary-dim": "#535252",
+                    "primary-fixed": "#e4e2e1",
+                    "outline": "#767c79",
+                    "on-secondary-container": "#46554b",
+                    "outline-variant": "#adb3b0",
+                    "on-surface": "#2d3432",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "on-tertiary": "#f5fdd1",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary-container": "#585f3d",
+                    "secondary": "#536358",
+                    "surface-container-highest": "#dee4e0",
+                    "surface-container-high": "#e5e9e6",
+                    "tertiary-fixed": "#f0f8cb",
+                    "on-secondary-fixed-variant": "#505f55",
+                    "on-secondary-fixed": "#344339",
+                    "surface-container-low": "#f2f4f2",
+                    "inverse-on-surface": "#9c9d9b",
+                    "inverse-primary": "#ffffff",
+                    "secondary-dim": "#48574c",
+                    "on-primary-container": "#525151",
+                    "surface-bright": "#f9f9f7",
+                    "tertiary-container": "#f0f8cb",
+                    "background": "#f9f9f7",
+                    "primary-fixed-dim": "#d6d4d3",
+                    "on-error-container": "#752121",
+                    "error-dim": "#4e0309",
+                    "on-tertiary-fixed": "#464d2c",
+                    "secondary-fixed-dim": "#c8d9cb",
+                    "secondary-container": "#d6e7d9",
+                    "error-container": "#fe8983",
+                    "tertiary-fixed-dim": "#e2eabe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader", "serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .postmark {
+            transform: rotate(-3deg);
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f9f9f7] dark:bg-stone-950 flex flex-col py-10 px-8 z-50">
+<div class="text-3xl font-serif italic text-[#2C2C2C] dark:text-stone-100 mb-8">
+            Folio
+        </div>
+<nav class="space-y-6 flex-grow">
+<!-- Active: Home -->
+<a class="flex items-center gap-4 text-[#2C2C2C] dark:text-white font-bold border-r-2 border-[#2C2C2C] dark:border-white pr-4 transition-all duration-300 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-sm tracking-wide">Home</span>
+</a>
+<a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="explore">explore</span>
+<span class="text-sm tracking-wide">Explore</span>
+</a>
+<a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="notifications">notifications</span>
+<span class="text-sm tracking-wide">Notifications</span>
+</a>
+<a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 hover:text-[#2C2C2C] dark:hover:text-stone-200 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="person">person</span>
+<span class="text-sm tracking-wide">Profile</span>
+</a>
+</nav>
+<!-- Create Button (The + Action) -->
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 py-4 bg-on-background text-on-primary rounded-full hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-medium text-sm tracking-widest">CREATE</span>
+</button>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component) -->
+<header class="docked full-width top-0 sticky z-40 bg-[#f9f9f7]/80 dark:bg-stone-950/80 backdrop-blur-xl flex justify-between items-center ml-64 px-12 py-6">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-sm pl-10 rounded-full py-2 transition-all" placeholder="Search entries..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+<button class="text-on-surface hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a curator with soft natural lighting and minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw0P8f9n44Y_hDrSUcLUO-jfTvsb02XleWYqe2Bj8hrQK5EJOMzVoNlQG5ouHrdK-Leq3RJNTW8aXUnfX-Fwek-cswavJTVph322cLCV5QeFrzPveJp0CwCNsKJQt2O_dNQYPcVpFnpiCiQWM1RAZoQT-aGqhJLhACYPCAVEXutpJLossS7SvZ7S74QyAMNZEnzYY4NntE9-XUeO5nU9p9wP4xfCiPvivz4zgy76YDTJdP8DlV0Vnir9Q3kF_TH4DMw_CBXnaCi331"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 p-12">
+<!-- Hero Editorial Section -->
+<section class="mb-16">
+<h1 class="text-6xl font-serif text-on-background mb-4 leading-tight">My Gallery</h1>
+<p class="text-outline text-lg max-w-xl font-light leading-relaxed">
+                A digital journal of captured moments, ephemeral thoughts, and visual poems. Collected and curated for eternity.
+            </p>
+</section>
+<!-- Postcards Grid (Bento/Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-10">
+<!-- Large Featured Card -->
+<div class="col-span-8 group">
+<div class="relative aspect-[16/10] bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.99] group-hover:shadow-sm">
+<img class="w-full h-full object-cover" data-alt="dramatic mountain peaks at sunrise with thick fog rolling through valley and ethereal orange light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9-UlLHbasir4ItCJRuFsneSX7ZDfERSs9ZcqhR62geWL5wJzvX9b9RXT6I8iuFVNL3q95Fk9LJS8d0Ab-_9tcOAIFL5OyZ6qne4fZDD-zEtwWCEj7jX0H3uN7CsoLH-9y8W0neDW83FmBFUeLNWaP6CbRiKbFayLUUyDv-a9miEh-SQ7VVhM4k1AHleIENVsNPY0DwA6JYWNzyuQDlGAwSMRGXHXS1f2wIj6jrxSA-EeRl1r_pe2RUuZ4AAMJa2C2TLyAZGn1v6T"/>
+<div class="absolute top-6 right-6 postmark bg-secondary-container text-on-secondary-container px-3 py-1 rounded-sm text-[10px] font-bold tracking-widest border border-on-secondary-container/20">
+                        OCT 2024
+                    </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-3xl font-serif mb-2 group-hover:italic transition-all">Silent Valleys of Glencoe</h2>
+<span class="text-xs font-label text-outline uppercase tracking-widest">Landscape • Travelogue</span>
+</div>
+<span class="text-sm font-label text-on-surface/60">12th Oct, 2024</span>
+</div>
+</div>
+<!-- Small Detail Card -->
+<div class="col-span-4 mt-12 group">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.98]">
+<img class="w-full h-full object-cover" data-alt="close up of handwritten poetry in a leather bound journal with vintage fountain pen and soft candle light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0PiP0OdVdlh2V4suDJhQZOWeKDTs5Nik5l9vptdVVo6pEYkmxqPCpw5vFFMg8E0Zy6H1akzRDSL3f9L4AnDFIEVRVrfqRFW6TiUpBSNXI0yfmqTJXvtBLMqgF18thmtfD6kVhjPF7Z5Eo_KnkpPBJa-M8-iEzFz7aEz9mb4c5UZMZVETZi5qz9h16GunI-cjrlYXk60RlDZPuSMjbrY9EIxelZJdulsDkzswYMXTUADFJR90KwHUUWepE6eeTazA8WT7DxHzkFHDE"/>
+</div>
+<h2 class="text-2xl font-serif mb-2">Ink &amp; Introspection</h2>
+<span class="text-xs font-label text-outline uppercase tracking-widest">Personal • Reflections</span>
+<p class="mt-4 text-sm text-on-surface/80 leading-relaxed italic">"The words flow like water over stones..."</p>
+</div>
+<!-- Card Row 2 -->
+<div class="col-span-4 group">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.98]">
+<img class="w-full h-full object-cover" data-alt="minimalist architectural shadows on a white concrete wall at high noon with sharp geometric lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIitPpAMhLmJy-8LdX-YZy8WnhCps1Zdul9OQqcxHvGJCE1mx6X7wmg3EH9AncUiYaiApsPMBluTpqI1CpOZprpd3x7QBk6sL0aFLAqscqVfB_8Db3UWCrM29bQAxsue2s00qfvj7KrfkHIkCfpqxZblvdIhlqHY9pjriJIRjBQ3kZ67xSqKvpTaio-X6u_9e4M-sM7KokzXXTwAERmGk1ffqasve82gNC2llTi8T3UCcN69q-ypjNLtEN11lZDy1CIR3K_57KApDu"/>
+</div>
+<h2 class="text-2xl font-serif mb-2">Shadows of Architecture</h2>
+<span class="text-xs font-label text-outline uppercase tracking-widest">Visual Art</span>
+</div>
+<div class="col-span-8 group pl-10">
+<div class="relative aspect-[16/8] bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.99]">
+<img class="w-full h-full object-cover" data-alt="calm lake reflecting a wooden cabin at dusk with deep teal water and soft violet sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI2KWdFb2vgRDQ8-JP3eoa8XWK2RwV9nfbbIMPF7yUiPpgZTU7vpBJszWDSDOtDvoRzen1Vlcmq9oBRSDQyh-T3Gr8P_1c2xDWPuwniF7rPolSVDfGFDT_LGYz3O-WxCvBy2Op3QB5lQ0zoRZ1T6MW854yGseWPRfh3vevc6grMlmnQxzUnwDq7IpEvHxdV-icVB0TYG-z0ZuEDbZCXLvFTDHy5jD65UZIMhfj5s45n0TzQifcp539TwM0kYBxjpE4gBrfRqYaHa2M"/>
+</div>
+<div class="flex justify-between items-baseline">
+<h2 class="text-3xl font-serif group-hover:tracking-wider transition-all">Echoes of the Lakeside</h2>
+<span class="text-sm font-label text-on-surface/60">05th Sept, 2024</span>
+</div>
+</div>
+<!-- Card Row 3 (Asymmetric) -->
+<div class="col-span-6 group pr-5">
+<div class="aspect-[1/1] bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.98]">
+<img class="w-full h-full object-cover" data-alt="aerial view of a small boat on crystal clear turquoise ocean water with white sandy bottom ripples" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQqtXazqJQTi9qWFvYhw1XsNG7RTcxgPO08d9YQwyNGixNpz7UlWyFeu-c1aNEnhReQPULiYDhf19HcXVZm-JsZkIuA8isW9BKUDsRCyc9bBeixQ5C0PWSLKIpy76WCJGGM2QrthkLSOwWpngi0OeI6f6H5R8-VrJ7unMhQtwS9eZm2Spwi74DXZu5Rtz2RHF9C6nTe1FtsC6e967zNRKeFqj-YK76AqbApKJodamrL9utx2NRUmbc2DSRY4DAPfIHfKcTD1eFQiN2"/>
+</div>
+<h2 class="text-2xl font-serif mb-2">The Turquoise Drift</h2>
+<span class="text-xs font-label text-outline uppercase tracking-widest">Nature • Serenity</span>
+</div>
+<div class="col-span-6 group pl-5 pt-20">
+<div class="aspect-[1/1.2] bg-surface-container-low rounded-xl overflow-hidden mb-6 transition-all duration-500 group-hover:scale-[0.98]">
+<img class="w-full h-full object-cover" data-alt="detailed macro shot of a wild wildflower meadow with focus on a single lavender sprig in golden sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcdHewiUkJxC_XUotKVuCguVL26JIRB1udg4HwodFffqs4EStYBXMUS-5HnaUtseWqDWE0dX6VdGliZ-Kgikjji8HvjpngKCCNO8koH6sG2QT_8XM91jQZ5rpGpmyJ-OGsidfYUs89-fi17gDN8OfkHmr3qpMWqZUTwW0NXd-a5I2-82qBkCfZWAqtjXBZBCOWJAky8OhFXC8-tfz4L2HOULesmbM_sn-VD15BMfx-lpB3UHjTP9NbuySdt1m7Z4pCtNxgniinCFH_"/>
+</div>
+<h2 class="text-2xl font-serif mb-2">Wildflower Whispers</h2>
+<span class="text-xs font-label text-outline uppercase tracking-widest">Botanical</span>
+</div>
+</div>
+<!-- Floating Action Component (Internal usage for focused tasks) -->
+<div class="fixed bottom-12 right-12 flex flex-col items-end gap-4 pointer-events-none">
+<div class="bg-surface-container-highest/90 backdrop-blur-md p-4 rounded-xl border-outline-variant/20 border pointer-events-auto shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-[10px] font-label tracking-tighter text-on-background/60 uppercase mb-2">Status</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium">All entries synced</span>
+</div>
+</div>
+<button class="h-16 w-16 bg-on-background text-on-primary rounded-full flex items-center justify-center shadow-xl pointer-events-auto hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</main>
+<!-- Page Footer (Minimalist) -->
+<footer class="ml-64 py-20 px-12 text-center">
+<div class="w-16 h-[1px] bg-outline-variant/30 mx-auto mb-10"></div>
+<p class="font-serif italic text-2xl text-on-surface-variant mb-4">Fin.</p>
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-outline">Folio Digital Ephemera © 2024</p>
+</footer>
+</body></html>

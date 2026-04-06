@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f7;
+        }
+        .font-serif {
+            font-family: 'Newsreader', serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d4dcd8",
+                        "surface": "#f9f9f7",
+                        "on-primary-fixed-variant": "#5c5b5b",
+                        "primary-fixed-dim": "#d6d4d3",
+                        "on-primary-container": "#525151",
+                        "primary-dim": "#535252",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f9f9f7",
+                        "on-error": "#fff7f6",
+                        "on-tertiary": "#f5fdd1",
+                        "on-surface": "#2d3432",
+                        "on-error-container": "#752121",
+                        "error-dim": "#4e0309",
+                        "on-secondary-fixed": "#344339",
+                        "on-secondary-container": "#46554b",
+                        "surface-container-high": "#e5e9e6",
+                        "surface-container": "#ecefec",
+                        "secondary-container": "#d6e7d9",
+                        "tertiary-dim": "#4f5635",
+                        "outline": "#767c79",
+                        "on-tertiary-fixed": "#464d2c",
+                        "on-secondary-fixed-variant": "#505f55",
+                        "inverse-primary": "#ffffff",
+                        "tertiary-fixed": "#f0f8cb",
+                        "primary-fixed": "#e4e2e1",
+                        "surface-container-low": "#f2f4f2",
+                        "secondary-dim": "#48574c",
+                        "tertiary-container": "#f0f8cb",
+                        "on-background": "#2d3432",
+                        "on-surface-variant": "#5a605e",
+                        "inverse-surface": "#0c0f0e",
+                        "tertiary-fixed-dim": "#e2eabe",
+                        "on-primary": "#faf7f6",
+                        "secondary-fixed-dim": "#c8d9cb",
+                        "secondary": "#536358",
+                        "surface-tint": "#5f5e5e",
+                        "error": "#9f403d",
+                        "surface-bright": "#f9f9f7",
+                        "on-tertiary-container": "#585f3d",
+                        "error-container": "#fe8983",
+                        "inverse-on-surface": "#9c9d9b",
+                        "secondary-fixed": "#d6e7d9",
+                        "on-primary-fixed": "#3f3f3f",
+                        "surface-variant": "#dee4e0",
+                        "primary": "#5f5e5e",
+                        "outline-variant": "#adb3b0",
+                        "on-tertiary-fixed-variant": "#626a47",
+                        "on-secondary": "#ecfdef",
+                        "tertiary": "#5b6240",
+                        "primary-container": "#e4e2e1",
+                        "surface-container-highest": "#dee4e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f7]/80 dark:bg-stone-900/80 backdrop-blur-xl border-b border-stone-200/15 dark:border-stone-800/15 flex justify-between items-center h-16 px-8 w-full">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-serif italic text-stone-900 dark:text-stone-50 tracking-tight">Folio</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-outline-variant" placeholder="Search archives..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-stone-900 dark:text-stone-100">
+<span class="material-symbols-outlined cursor-pointer hover:text-stone-700 transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-stone-700 transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a thoughtful man in a linen shirt in a bright airy studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD91-BezAOU-5NYybu9Skew4BtjtYW7yRFoKsf4XK_yLtn7n_azbjPEpXSiUCP2YkW-khGIV8SEW9AxBppwk1XtO2EVb84hAWGQDnXgpC74ZgDc1Q2LgGIFA25CXPhFyzICWa8UsmlB0yWV5Y59YrnZM6ifFcuFKMYccl_ZtOGxNBx4_bFRYMCOmkmv5LOmGv2Lu46C7soTuilBYfKH7BlELB0YwCIzpbrESzkSE2iH2PfYJ15Z3aLFAQ-_d5Ul25YAtrqN4ToBJvx8"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-stone-200/15 dark:border-stone-800/15 bg-stone-50 dark:bg-stone-950 flex flex-col p-6 pt-20 z-40">
+<div class="mb-10 px-2">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-xl font-serif italic text-stone-900 dark:text-stone-50">Folio</span>
+</div>
+<p class="text-stone-500 dark:text-stone-400 font-sans text-xs tracking-wide">The Digital Ephemera</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans text-sm tracking-wide rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-900 dark:text-stone-50 font-semibold bg-stone-200/50 dark:bg-stone-800/50 rounded-lg font-sans text-sm tracking-wide hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Messages</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans text-sm tracking-wide rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span>Collections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans text-sm tracking-wide rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans text-sm tracking-wide rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Archive</span>
+</a>
+</nav>
+<button class="mt-8 mb-8 bg-stone-900 text-stone-50 py-3 rounded-full text-sm font-medium tracking-tight hover:opacity-90 transition-opacity">
+                New Postcard
+            </button>
+<div class="pt-6 border-t border-stone-200/15 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 hover:bg-stone-100 font-sans text-xs rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 hover:bg-stone-100 font-sans text-xs rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-sm">policy</span>
+<span>Privacy</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-12 bg-background">
+<!-- Page Header -->
+<header class="mb-16">
+<h2 class="text-6xl font-serif text-on-surface mb-4 tracking-tight">Messages</h2>
+<p class="text-on-surface-variant font-body max-w-lg leading-relaxed">
+                    Connecting with curators and fellow collectors. Every conversation is a shared discovery.
+                </p>
+</header>
+<!-- Conversations Grid (Bento Style) -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Conversation Panel -->
+<div class="col-span-12 lg:col-span-8 flex flex-col">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col h-[650px]">
+<!-- Conversation Header -->
+<div class="p-6 bg-surface-bright flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional male portrait with artistic soft lighting, wearing dark minimalist clothing against a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBz1ZjiGeMHckMaMbWUdQHZhFMxlrgsFu9wxCTDQLZk3ey6g0d_nZQ0Tg2rwA7AOpxKCg7hywpKGwIoEOWYJV3x4oIGuEWSUenqMOZgkee4pBO27FuyJhzTPQyQK-GCoiILMPM4Fp7HZBqMynuBxHF12n4MINBrIcTPFS7WQuDJx3pA-r_EzC2IU6Z8x8CLML732ezfGeCHTcvR7BBds7OLeWGusg3tCL2GNYvhfUafqJVOvxfowLnEwc__B35eaDV0tpuZ-6lFVIl"/>
+</div>
+<div>
+<h3 class="font-serif text-xl text-on-surface">Julian Thorne</h3>
+<p class="text-xs text-secondary tracking-widest uppercase">Senior Curator</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Message Thread -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 bg-surface-container-low/30">
+<!-- Outgoing Message -->
+<div class="flex flex-col items-end gap-2">
+<div class="bg-on-background text-on-primary p-4 rounded-xl max-w-md text-sm leading-relaxed">
+                                    Julian, I've just uploaded the new "Brutalist Botany" series to the archive. I'd love your thoughts on the sequence.
+                                </div>
+<span class="text-[10px] text-on-surface-variant font-label tracking-wider">10:42 AM</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex flex-col items-start gap-2">
+<div class="flex gap-3 items-end">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="minimalist portrait of a man with short hair in soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLyB3Q-O_TSTVDP3BZBTYbNBqxdrqVX0j_lT60rlPscl6sjgXRpDSbyS1lKvz8MxbB8ZE9kbK_-MOoq1Zc1wjfBd4iVgNaYBsgJuQEE4V5cNROquXuOUVUIfIzx6RAZDyk4EQ2FievZsRy67TAUs2RUZ29YyW1hLhN1PhrwvpAMLhtm3NZoQaFfqFaNGasHh8_mXJrf2xvTSRc1wdK54WIQFpNrRgCYDYBTP1EZQbaqsglvIiPoC3QlNt7myjeMR8G87KJCKfo-GNE"/>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl max-w-md text-sm leading-relaxed border border-outline-variant/10">
+                                        The textures are exquisite. I particularly enjoy the tension between the concrete and the fern. I suggest moving the monochrome study to the third slot.
+                                    </div>
+</div>
+<span class="text-[10px] ml-11 text-on-surface-variant font-label tracking-wider">11:15 AM</span>
+</div>
+<!-- Image Postcard Message -->
+<div class="flex flex-col items-start gap-2">
+<div class="flex gap-3 items-end">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="minimalist portrait of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-jCO6KBjo9V-fvvK2eTmGpCM6dlnEGeEmSC9TZqRPnDmKgayIFQYjtzUiWXQYg76-wzZSIKSROcRC4bjGznb755FeN8M2Y1OAl6qkh6YqPAXqP0BleGegcAtHXvZi-DuaBc84cdy54Xo8n8toeo4L-n_GHxGXY-H6SJIvZwexIKwJlkXvi7d_JplygR1sckfQ-gsgCzIbqJ5Hs9VbjA-mf5zRKx03rZpGJ4Vkev9aACWVp-hJxbdS6w4oytYMV_L9LFcSdtPbj4DL"/>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-xl max-w-xs border border-outline-variant/10 shadow-sm overflow-hidden transform -rotate-1">
+<img class="rounded-lg w-full mb-2" data-alt="monochrome architectural photograph of a spiral concrete staircase with dramatic shadows and light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS6FimgOuMSDRVrlKtmzq2yO9s5s0y3JaefHGT5Y1zZZO0nwoMeig1ep22hArHykjLPUqvb30yI2HeZRA0pELeeZalUKnKXS9pUzcZVvnOlyi9nrUJD-Js2YivdDfTiHNdGUPeg3F96FVcSbfoKZEpqLUxUuRHoPnfX3ebpnwqhCDEHvfzIPL6SF5tO4VwDnQIkBwFaTCBRj6ey_u3tpzwl3fVYC6v6csL_TmCM3CNhJecz_fdnUNm-0projJgJDNMSe83QS9BJxLC"/>
+<div class="p-2">
+<p class="text-xs font-serif italic text-on-surface">This is the study I was referring to.</p>
+</div>
+</div>
+</div>
+<span class="text-[10px] ml-11 text-on-surface-variant font-label tracking-wider">11:16 AM</span>
+</div>
+</div>
+<!-- Message Input -->
+<div class="p-6 bg-surface-bright border-t border-outline-variant/5">
+<div class="flex items-center gap-4 bg-surface-container-low px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">attach_file</span>
+<input class="flex-1 bg-transparent border-none text-sm focus:ring-0 placeholder:text-outline" placeholder="Compose your response..." type="text"/>
+<button class="w-8 h-8 rounded-full bg-on-background flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Curators List (Sidebar) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="flex flex-col gap-6">
+<h4 class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Recent Curators</h4>
+<!-- Conversation Item: Julian -->
+<div class="group flex items-center gap-4 p-4 rounded-xl bg-surface-container-highest transition-all cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLlIYMENUXZCMrO3L2vtgCWier7G-pA_ZIcnBwOzqBVT0OH-yRDhp9bfjoqQDXopFcbCFHZr4LJ6b7Yol_MukS3-I01H-Spfs-vv4-0JNBt4W0ga5U8Wt7pX_vm93RMqcN9yqCpDAo-9EX8aIug5Cjw_lWj85rIykxgUoaD40CpXlZhfg5pbtVMePcbJj7a6Tc1Ki3EYxukgJeLyZSpR0FX3xwGP95hteQRj5zzBbMIChAS3XKtbgkUJRpEeUfU-8ksvcSYAIubiPn"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<h5 class="font-serif text-lg text-on-surface">Julian Thorne</h5>
+<span class="text-[10px] text-on-surface-variant">11:16 AM</span>
+</div>
+<p class="text-xs text-on-surface font-medium truncate">This is the study I was referring to.</p>
+</div>
+</div>
+<!-- Conversation Item: Elena -->
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-surface-container transition-all cursor-pointer">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a woman with curly hair looking directly at camera with a soft neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UYISuqkng9p2gcGERYrkw_6QB1miO8Q_FodL6dtTdcgfa4BxePQuX76MAe8Rz-XrvGtfR4QlIKZ9PIS0lSCcjL0B96G-6grup8VPZReTzKqGq59tFvoMXYVGlNWPtIM_kzFNXzkblaRWb9qreMeI4yBFYgE9JCKqymW8Ovg_J-1Wg1LvN-0y_9zyHCOF-4OFvEC7702Cyt_kMh-7MR9F5Af070JUaRoLcK6f-OJiA2q7SWlpvFaKBd1b35PF4siHrdKYoXjcveDr"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<h5 class="font-serif text-lg text-on-surface">Elena Rossi</h5>
+<span class="text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">The exhibition dates have been finalized for the Venice...</p>
+</div>
+</div>
+<!-- Conversation Item: Marcus -->
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-surface-container transition-all cursor-pointer">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a man with short black hair and glasses in a soft lit indoor environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_EfVKo89vf34JADFLrfLSyie-3MWmus-y1a6fmezmszveh_Q5nXxlvF1UAWrvzThdjIao3FJwohxnMeoT0tws1g2kOWaJlUwt4y1a4BdZ9T7vzqRB8y_W_q2WCgYpOnAHPyK8gY7XioXO0UaEko2qSgj1Q2_UswZ_nx4-F8sl-6q7rtQIEr9fBjqdmy2TFAfeTbnW6_lTis6uwMNss30a6kNZ38nnk8JYFSQUEUeeoblZsTmtHNDkce5FYwXLOOuA8rKS4gmgbymf"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<h5 class="font-serif text-lg text-on-surface">Marcus Chen</h5>
+<span class="text-[10px] text-on-surface-variant">Tue</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">Would you be interested in collaborating on the upcoming...</p>
+</div>
+</div>
+</div>
+<!-- Postcard Preview Placeholder -->
+<div class="bg-secondary-container/30 p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-4 right-4 rotate-12 opacity-40">
+<span class="material-symbols-outlined text-secondary text-5xl">potted_plant</span>
+</div>
+<h6 class="font-serif text-on-secondary-container mb-2">Curator Tip</h6>
+<p class="text-xs text-on-secondary-container/80 leading-relaxed">
+                            Maintain a consistent visual dialogue with your curators to increase archive visibility.
+                        </p>
+<div class="mt-4 flex justify-end">
+<span class="text-[10px] font-label uppercase tracking-widest text-on-secondary-container cursor-pointer border-b border-on-secondary-container/20 pb-0.5">Learn More</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

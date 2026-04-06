@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Folio | Morning at Arashiyama</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d4dcd8",
+                      "surface": "#f9f9f7",
+                      "on-primary-fixed-variant": "#5c5b5b",
+                      "primary-fixed-dim": "#d6d4d3",
+                      "on-primary-container": "#525151",
+                      "primary-dim": "#535252",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f9f9f7",
+                      "on-error": "#fff7f6",
+                      "on-tertiary": "#f5fdd1",
+                      "on-surface": "#2d3432",
+                      "on-error-container": "#752121",
+                      "error-dim": "#4e0309",
+                      "on-secondary-fixed": "#344339",
+                      "on-secondary-container": "#46554b",
+                      "surface-container-high": "#e5e9e6",
+                      "surface-container": "#ecefec",
+                      "secondary-container": "#d6e7d9",
+                      "tertiary-dim": "#4f5635",
+                      "outline": "#767c79",
+                      "on-tertiary-fixed": "#464d2c",
+                      "on-secondary-fixed-variant": "#505f55",
+                      "inverse-primary": "#ffffff",
+                      "tertiary-fixed": "#f0f8cb",
+                      "primary-fixed": "#e4e2e1",
+                      "surface-container-low": "#f2f4f2",
+                      "secondary-dim": "#48574c",
+                      "tertiary-container": "#f0f8cb",
+                      "on-background": "#2d3432",
+                      "on-surface-variant": "#5a605e",
+                      "inverse-surface": "#0c0f0e",
+                      "tertiary-fixed-dim": "#e2eabe",
+                      "on-primary": "#faf7f6",
+                      "secondary-fixed-dim": "#c8d9cb",
+                      "secondary": "#536358",
+                      "surface-tint": "#5f5e5e",
+                      "error": "#9f403d",
+                      "surface-bright": "#f9f9f7",
+                      "on-tertiary-container": "#585f3d",
+                      "error-container": "#fe8983",
+                      "inverse-on-surface": "#9c9d9b",
+                      "secondary-fixed": "#d6e7d9",
+                      "on-primary-fixed": "#3f3f3f",
+                      "surface-variant": "#dee4e0",
+                      "primary": "#5f5e5e",
+                      "outline-variant": "#adb3b0",
+                      "on-tertiary-fixed-variant": "#626a47",
+                      "on-secondary": "#ecfdef",
+                      "tertiary": "#5b6240",
+                      "primary-container": "#e4e2e1",
+                      "surface-container-highest": "#dee4e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Newsreader"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f7;
+        }
+        .serif-text {
+            font-family: 'Newsreader', serif;
+        }
+        .glass-nav {
+            background: rgba(249, 249, 247, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #adb3b0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f7]/80 dark:bg-stone-900/80 backdrop-blur-xl border-b border-stone-200/15 flex justify-between items-center h-16 px-8">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-serif italic text-stone-900 dark:text-stone-50 tracking-tight">Folio</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-stone-900 dark:text-stone-50 font-bold border-b-2 border-stone-900 font-sans tracking-wide" href="#">Gallery</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans hover:text-stone-700 transition-colors" href="#">Collections</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans hover:text-stone-700 transition-colors" href="#">Archives</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-stone-900 cursor-pointer">notifications</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined text-stone-900 cursor-pointer">settings</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User profile" data-alt="Close-up portrait of a creative professional woman with soft natural lighting and a minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0VgQDn1CMEGdro-BnIlhgjHZzAMyn4wXWH51a8Fm13uE2G9RsWb2bj0DXlFS2SGtheSiYuHhC81JvOlB-4JsN0d0Me5Q6G8RLiJm4zeWuxh82Qy5R3whyTv-91pE7NcHHXXA5e_XX40_Tv76gMC-LGdau6fFHKbiZERUip8ySaFPW1kTbhsAzNFRgb5PQOivyNDQw1pY59DHrOdDkW9N3KGMLvqpB1Ro89dfs5c5N6GV_xyDL1ot5flnH_YyqHazJ5HO9vB6DIcEF"/>
+</div>
+</div>
+</header>
+<!-- Main Content Shell -->
+<main class="flex min-h-screen pt-16">
+<!-- SideNavBar from JSON -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-stone-200/15 bg-stone-50 dark:bg-stone-950 flex flex-col p-6 pt-20 hidden lg:flex">
+<div class="mb-10">
+<div class="flex items-center gap-3 mb-1">
+<span class="font-serif text-xl italic text-stone-900 dark:text-stone-50">Folio</span>
+</div>
+<p class="text-stone-500 text-xs uppercase tracking-widest font-sans">The Digital Ephemera</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-stone-900 dark:text-stone-50 font-semibold bg-stone-200/50 dark:bg-stone-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome_motion</span>
+<span class="font-sans text-sm tracking-wide">Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-sans text-sm tracking-wide">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-sans text-sm tracking-wide">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-sans text-sm tracking-wide">Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-sm tracking-wide">Archive</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-4">
+<button class="w-full bg-on-background text-on-primary py-3 rounded-xl font-sans text-sm font-medium tracking-wide active:opacity-70 transition-opacity">
+                    New Postcard
+                </button>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-xs text-stone-400 hover:text-stone-600" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span> Help
+                    </a>
+<a class="flex items-center gap-2 text-xs text-stone-400 hover:text-stone-600" href="#">
+<span class="material-symbols-outlined text-sm">policy</span> Privacy
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Postcard Split View -->
+<div class="flex-1 lg:ml-64 flex flex-col md:flex-row h-[calc(100vh-64px)]">
+<!-- Media Section (Left/Top) -->
+<section class="flex-1 bg-surface-container-low relative overflow-hidden flex items-center justify-center p-4 md:p-12">
+<div class="absolute inset-0 bg-stone-200/20 mix-blend-overlay pointer-events-none"></div>
+<div class="relative w-full max-w-2xl aspect-[4/5] bg-white shadow-2xl shadow-stone-900/10 p-6 md:p-8 transform -rotate-1">
+<div class="w-full h-full relative overflow-hidden group">
+<img alt="Morning at Arashiyama" class="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700" data-alt="Dreamy morning view of Arashiyama Bamboo Grove with soft sunlight filtering through tall green bamboo stalks in Kyoto, Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxTsoYA56QUze-uzQasPivKneengRfZttqndryPPocseEHkVUOpUPyfNCUtYkOM2VxF3oh-XChEWe0fske-5ZFh-xC6din3UTRuEiuop_FYMkSU3ICC5HGWYdn41PGdcsoF-N9452G6IVRy08b1yIt4Ihk7wgDf5gs63tzzn6uSKoY_F20RHjBZOEZF_cSG5YIsnJY7hqnYeSlyHLZ1I7-cjJf2wV6P5MXd9NVBUZkJY9N0Lmszre1ZNNo9IBjdeFUJlum8ozTzmsu"/>
+<!-- Digital Postmark -->
+<div class="absolute top-4 right-4 md:top-8 md:right-8 opacity-40 transform rotate-12 select-none pointer-events-none">
+<div class="border-2 border-secondary rounded-full p-2 text-[10px] uppercase tracking-tighter text-secondary serif-text flex flex-col items-center leading-none">
+<span>Arashiyama</span>
+<span class="font-bold">2024</span>
+</div>
+</div>
+</div>
+<div class="mt-6 md:mt-8 flex justify-between items-end">
+<div>
+<h2 class="serif-text text-2xl text-on-surface leading-tight italic">Morning at Arashiyama</h2>
+<p class="font-sans text-xs text-on-surface-variant tracking-widest mt-1">KYOTO, JAPAN • OCTOBER 12</p>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-30 text-4xl transform -rotate-12">favorite</span>
+</div>
+</div>
+</section>
+<!-- Comments & Reflections Panel (Right) -->
+<section class="w-full md:w-[420px] bg-surface flex flex-col border-l border-stone-200/15">
+<div class="p-8 border-b border-stone-200/10">
+<h1 class="serif-text text-3xl font-light italic">Comments &amp; Reflections</h1>
+<p class="font-sans text-xs text-on-surface-variant uppercase tracking-[0.2em] mt-2">Correspondence Archival</p>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-10 custom-scrollbar">
+<!-- Comment 1: Elena Vance -->
+<article class="relative">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-secondary-container">
+<img alt="Elena Vance" data-alt="Portrait of Elena Vance, a woman with warm features and soft focus background of a sunlit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu7nrxSkpSMwqY37RGn_N5tIfZv19ks7U_LoLWTcMeKNBdyOOCSkxJrez0-juCPKZgVmoaaPUXIpKlF1o41_HEn7UU4bqsR9l5RK9cbccbaEtJzh60gurY-pEV95sIj4fr8_aI3vUAtZbK9X7i7S_7bakiuBN7AdU9lDergilBQevjVIuOkr9-TBzMkwi67ijL4RrUSJIGBHOu2UHo3WET9aoSrYJ0rXK7hyIa4hSTPKYNIUX7MYBMyUd5epATfPfreWAKlWdtUMst"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-sans font-semibold text-sm text-on-surface tracking-wide">Elena Vance</h3>
+<span class="text-[10px] text-stone-400 uppercase tracking-widest font-sans">2h ago</span>
+</div>
+<p class="serif-text text-base leading-relaxed text-on-surface-variant italic">
+                                    "There is a particular kind of silence in these woods that feels ancient. You've captured that silver light perfectly—the way it seems to hang suspended between the stalks."
+                                </p>
+<div class="mt-4 flex items-center gap-4">
+<button class="flex items-center gap-1 text-[11px] text-stone-400 font-sans tracking-wide hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> 12
+                                    </button>
+<button class="text-[11px] text-stone-400 font-sans tracking-wide hover:text-secondary transition-colors">Reply</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Comment 2: Marcus Thorne -->
+<article class="relative">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-primary-container">
+<img alt="Marcus Thorne" data-alt="Portrait of Marcus Thorne, a man with glasses and a thoughtful expression in a minimalist urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQfcZmgYIaZhzrdxF4CXgHhlGpXAJoFTETbHNTAtJTDNVRVAhfDpAq9whotJTQnmtj-PlenvGX102CJqgzEarAFslGZLCa3bRF_ZKmhxVjlYkIYqaDG4P8FKlwhD3s-WNCAJj0taXGbUWWNhiMkY--RuMYzQcU74PHQMl0l6_sLmEkzAuIF9D4fqcGhoB6A16F3WM3ghdaUioDUWT68XA4B9vjr7k5WFdnNfxTUYo6VTmKMNVq4tvSOc7xjar-u96LlqmxRS2EGsED"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-sans font-semibold text-sm text-on-surface tracking-wide">Marcus Thorne</h3>
+<span class="text-[10px] text-stone-400 uppercase tracking-widest font-sans">5h ago</span>
+</div>
+<p class="serif-text text-base leading-relaxed text-on-surface-variant italic">
+                                    "This reminds me of the journal entries from Basho. Minimalist, yet heavy with intent. The composition creates such a strong vertical tension."
+                                </p>
+<div class="mt-4 flex items-center gap-4">
+<button class="flex items-center gap-1 text-[11px] text-stone-400 font-sans tracking-wide hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> 8
+                                    </button>
+<button class="text-[11px] text-stone-400 font-sans tracking-wide hover:text-secondary transition-colors">Reply</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Empty Space for quiet feel -->
+<div class="py-12 flex flex-col items-center justify-center opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-4xl mb-2">history_edu</span>
+<p class="text-[10px] uppercase tracking-[0.4em] font-sans">End of Correspondence</p>
+</div>
+</div>
+<!-- Input Section -->
+<div class="p-8 bg-surface-container-lowest border-t border-stone-200/10">
+<div class="relative">
+<textarea class="w-full bg-transparent border-b border-stone-200 focus:border-on-surface focus:ring-0 serif-text italic text-lg py-2 resize-none placeholder:text-stone-300 transition-colors" placeholder="Add a thought..." rows="1"></textarea>
+<div class="flex justify-between items-center mt-4">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-stone-400 hover:text-on-surface text-xl">attach_file</button>
+<button class="material-symbols-outlined text-stone-400 hover:text-on-surface text-xl">mood</button>
+</div>
+<button class="bg-on-background text-on-primary px-6 py-2 rounded-full font-sans text-xs font-medium tracking-widest uppercase hover:opacity-90 transition-opacity">
+                                Post
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual Floating Action - Hidden on Detail view as per mandate, but keeping structural reference for design depth -->
+</body></html>

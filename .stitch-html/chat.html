@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Folio | Messages</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d4dcd8",
+                    "surface": "#f9f9f7",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "primary-fixed-dim": "#d6d4d3",
+                    "on-primary-container": "#525151",
+                    "primary-dim": "#535252",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f9f9f7",
+                    "on-error": "#fff7f6",
+                    "on-tertiary": "#f5fdd1",
+                    "on-surface": "#2d3432",
+                    "on-error-container": "#752121",
+                    "error-dim": "#4e0309",
+                    "on-secondary-fixed": "#344339",
+                    "on-secondary-container": "#46554b",
+                    "surface-container-high": "#e5e9e6",
+                    "surface-container": "#ecefec",
+                    "secondary-container": "#d6e7d9",
+                    "tertiary-dim": "#4f5635",
+                    "outline": "#767c79",
+                    "on-tertiary-fixed": "#464d2c",
+                    "on-secondary-fixed-variant": "#505f55",
+                    "inverse-primary": "#ffffff",
+                    "tertiary-fixed": "#f0f8cb",
+                    "primary-fixed": "#e4e2e1",
+                    "surface-container-low": "#f2f4f2",
+                    "secondary-dim": "#48574c",
+                    "tertiary-container": "#f0f8cb",
+                    "on-background": "#2d3432",
+                    "on-surface-variant": "#5a605e",
+                    "inverse-surface": "#0c0f0e",
+                    "tertiary-fixed-dim": "#e2eabe",
+                    "on-primary": "#faf7f6",
+                    "secondary-fixed-dim": "#c8d9cb",
+                    "secondary": "#536358",
+                    "surface-tint": "#5f5e5e",
+                    "error": "#9f403d",
+                    "surface-bright": "#f9f9f7",
+                    "on-tertiary-container": "#585f3d",
+                    "error-container": "#fe8983",
+                    "inverse-on-surface": "#9c9d9b",
+                    "secondary-fixed": "#d6e7d9",
+                    "on-primary-fixed": "#3f3f3f",
+                    "surface-variant": "#dee4e0",
+                    "primary": "#5f5e5e",
+                    "outline-variant": "#adb3b0",
+                    "on-tertiary-fixed-variant": "#626a47",
+                    "on-secondary": "#ecfdef",
+                    "tertiary": "#5b6240",
+                    "primary-container": "#e4e2e1",
+                    "surface-container-highest": "#dee4e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader", "serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-mask {
+            border-radius: 2rem 2rem 2rem 0.5rem;
+        }
+        .message-mask-out {
+            border-radius: 2rem 2rem 0.5rem 2rem;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f7]/80 dark:bg-stone-900/80 backdrop-blur-xl border-b border-stone-200/15 dark:border-stone-800/15 flex justify-between items-center h-16 px-8">
+<div class="flex items-center gap-12">
+<h1 class="text-2xl font-serif italic text-stone-900 dark:text-stone-50 tracking-tight">Folio</h1>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-stone-500 dark:text-stone-400 font-sans hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer active:opacity-70" href="#">Gallery</a>
+<a class="text-stone-900 dark:text-stone-50 font-bold border-b-2 border-stone-900 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer active:opacity-70" href="#">Messages</a>
+<a class="text-stone-500 dark:text-stone-400 font-sans hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer active:opacity-70" href="#">Collections</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-stone-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-stone-900 transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-stone-900 transition-colors">settings</span>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover grayscale brightness-110" data-alt="Close up portrait of a young woman with a thoughtful expression, soft natural side lighting, muted earth tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxivn4jpz6KlA3at0uBgkQ9F4dv8Bpekv7xWFqRnC1j985lNJwI07xq3He67yn23NUWBWcB2d6uUraj5SS7ct6Nl_QqaIIdSRm4AlUbjdq-V95pJRAkCyTNj1NPSPBIHPU9j_v6ZMLi1YERa8SeXS3zlhQG3qXD5ureERWHVBRNFJZwg5LePggPSkvYMkFEGn4Kbc5kT09AHvMoKZtMVHb93fh3dwfqx2nAfABz113pgoWOu2Wo0OPqzyOd_AeZYVPzlKfymYusYGi"/>
+</div>
+</header>
+<!-- SideNavBar (Hidden on desktop context to show Two-Column layout, but present for shell compliance) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-stone-50 dark:bg-stone-950 border-r border-stone-200/15 dark:border-stone-800/15 flex-col h-full p-6 pt-20">
+<div class="mb-10">
+<div class="font-serif text-xl italic text-stone-900 dark:text-stone-50">Folio</div>
+<div class="text-stone-500 text-xs tracking-widest uppercase mt-1">The Digital Ephemera</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<div class="flex items-center gap-3 p-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:translate-x-1 transition-transform duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="font-sans text-sm tracking-wide">Gallery</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-stone-900 dark:text-stone-50 font-semibold bg-stone-200/50 dark:bg-stone-800/50 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-sans text-sm tracking-wide">Messages</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:translate-x-1 transition-transform duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-sans text-sm tracking-wide">Collections</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:translate-x-1 transition-transform duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-sans text-sm tracking-wide">Drafts</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:translate-x-1 transition-transform duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-sm tracking-wide">Archive</span>
+</div>
+</nav>
+<button class="mt-8 bg-stone-900 text-stone-50 py-3 rounded-full font-label text-sm tracking-widest hover:opacity-90 transition-opacity">
+            New Postcard
+        </button>
+<footer class="mt-auto pt-6 border-t border-stone-200/10 flex flex-col gap-4">
+<div class="flex items-center gap-3 text-stone-500 text-sm hover:text-stone-900 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-lg">help_outline</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 text-stone-500 text-sm hover:text-stone-900 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-lg">policy</span>
+<span>Privacy</span>
+</div>
+</footer>
+</aside>
+<!-- Main Content Grid -->
+<main class="pt-16 lg:pl-64 h-screen flex overflow-hidden">
+<!-- Left Column: Chat List -->
+<section class="w-80 border-r border-outline-variant/15 flex flex-col bg-surface-container-low">
+<div class="p-6">
+<h2 class="font-headline text-3xl text-on-surface mb-6">Inbox</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-lowest border-none text-sm py-2.5 pl-10 pr-4 rounded-full focus:ring-1 focus:ring-primary/20 placeholder:text-outline-variant" placeholder="Find a conversation..." type="text"/>
+</div>
+</div>
+<div class="flex-grow overflow-y-auto space-y-px">
+<!-- Active Chat -->
+<div class="flex items-center gap-4 px-6 py-5 bg-surface-container-lowest cursor-pointer">
+<div class="relative shrink-0">
+<img alt="Elena Moretti" class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a smiling woman with curly hair, warm golden hour lighting, outdoor café background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh0bshhZV7xqx-BwCXgBlcAhcXBjxk6g4c5-mDPFxt3BasPT8Q3gnWiVUW80zr7Ksa8LSOqvilzamdUyiau9yUvs71wj7yyuBabrGG-kljAxg_veMKlhruILnYUWoDBY2WJIJDryvwRRwUOEqeotchKwcjY6iclAV4LikTjpN9OcZ4MQ2UpPa3i9S4Yw8x9R9yTWYTdFBGTgvKhDB3vX057zKPM75_ZyrJagwkxk2dmuKU9gyw1kph3J8C51i1QbTBWx93uYSA1MRQ"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface-container-lowest"></span>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-semibold text-sm text-on-surface truncate">Elena Moretti</span>
+<span class="text-[10px] uppercase tracking-tighter text-outline-variant">Just now</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate font-serif italic">This light was just perfect...</p>
+</div>
+</div>
+<!-- Chat Item 2 -->
+<div class="flex items-center gap-4 px-6 py-5 hover:bg-surface-container/50 cursor-pointer transition-colors">
+<div class="shrink-0">
+<img alt="Julian Vane" class="w-12 h-12 rounded-full object-cover grayscale" data-alt="Headshot of a man with minimalist glasses and short dark hair, clean white background, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL65lFPYq26Ib9lIw_hpb7875E-pcDW03rNWKYECT0QDXdyI0JeQ-wY6ff2BgvS9K_Zn-YcApOqpniAdECHj5o-o8FVSCnMZ_Z9JRNxUyUeiZivApR1bAruzGhZdEYQX1PkPQpTskTQObqztNvW8mKYCcCfyNdoDn38APlNOI6uDkCS_nBHBnz82nrdW5TFONR0jJ2hajaGXnFl5IKZ9nxONuBxOj5z7koBoWiyzIl3-ShHqMHJ011Ykw4G4ImU1U4xiPOVCq9l_s6"/>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-medium text-sm text-on-surface truncate">Julian Vane</span>
+<span class="text-[10px] uppercase tracking-tighter text-outline-variant">2h</span>
+</div>
+<p class="text-xs text-outline truncate">Drafts for the new series.</p>
+</div>
+</div>
+<!-- Chat Item 3 -->
+<div class="flex items-center gap-4 px-6 py-5 hover:bg-surface-container/50 cursor-pointer transition-colors">
+<div class="shrink-0">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-serif text-lg italic">M</div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-medium text-sm text-on-surface truncate">Museum Curators</span>
+<span class="text-[10px] uppercase tracking-tighter text-outline-variant">Yesterday</span>
+</div>
+<p class="text-xs text-outline truncate">The archival scans are ready.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Active Chat Area -->
+<section class="flex-grow flex flex-col bg-surface relative">
+<!-- Chat Header -->
+<header class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-outline-variant/10 bg-surface/40 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Elena Moretti" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a smiling woman with curly hair, warm golden hour lighting, outdoor café background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4A2zY8Kfe2JgfN9nYVZs9K5XKnfYx3qGnuEZXeRFvvBSkZbS3t4yiC9R08mU_4vyU_m-4Bvi1zioTVv0x9w04b53d4v7dS9wqW8nU5JUOI8HYNfQFaWlHshCKSoIwslkU1zNhEn9v-wZIrtuSR8386f3gm35VcHFw5S1kUKpBoKvrsvOg1B5cVG0bPFhfTRc3ZzWTqjzYXhTPTjOMZGLD7AMr588gNWy1E_fZss9lQPOIIqynsWv8UVyNjHs3asZolku1e5qbUGIl"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full border-2 border-surface"></span>
+</div>
+<div>
+<h3 class="font-headline text-lg text-on-surface leading-tight">Elena Moretti</h3>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-medium">Active Now</p>
+</div>
+</div>
+<div class="flex items-center gap-6 text-outline">
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors">call</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors">videocam</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors">info</span>
+</div>
+</header>
+<!-- Message Canvas -->
+<div class="flex-grow overflow-y-auto p-8 space-y-8 scroll-smooth">
+<!-- Timestamp Divider -->
+<div class="flex justify-center">
+<span class="text-[10px] uppercase tracking-[0.2em] text-outline-variant bg-surface px-4 py-1">Monday, Oct 24</span>
+</div>
+<!-- Incoming Message Group -->
+<div class="flex items-end gap-3 max-w-lg">
+<div class="flex flex-col gap-2">
+<div class="bg-secondary-container text-on-secondary-container p-5 message-mask shadow-sm">
+<p class="font-serif text-lg leading-relaxed italic">I found these old letters in the attic today. They have such a beautiful texture, almost like they were meant to be photographed.</p>
+</div>
+<span class="text-[9px] uppercase tracking-widest text-outline ml-2">14:02</span>
+</div>
+</div>
+<!-- Shared Image (Incoming) -->
+<div class="flex items-end gap-3 max-w-md">
+<div class="flex flex-col gap-2">
+<div class="bg-secondary-container p-2 message-mask shadow-sm">
+<div class="relative overflow-hidden rounded-2xl rotate-1 group cursor-pointer">
+<img alt="Vintage Letters" class="w-full aspect-[4/5] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of weathered vintage letters and postcards with faded ink, soft natural light, shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPM8gDAEEIQVOxEsoLJ4hXzs0cCCAn2bk0Am9eK1H2HXRjLEDFuOm7NCWpXp4mnYWl7RDfJokepq3ZpN_pjuPQ24nj2yxxIzpU1fRyf-ytWbw8l1VEjJbviDaWysCLzWLlCb3N_fCqu7ni-R2KPzvA6hnVEACtiyjVHulZJ4wEhM5ypLfU5YxOVaRq3BCaNPHT0J4LmQ2sV1LuE-OL8J6zOXn-XAN8Xbz3djeGMDKoBXYab1oa91HdEdFqLIpE7OP29IK9H_oeilGG"/>
+<div class="absolute top-4 right-4 bg-secondary/40 backdrop-blur-sm text-white px-3 py-1 rounded-full text-[10px] tracking-widest uppercase rotate-3">
+                                    Postmark
+                                </div>
+</div>
+</div>
+<span class="text-[9px] uppercase tracking-widest text-outline ml-2">14:03</span>
+</div>
+</div>
+<!-- Outgoing Message Group -->
+<div class="flex flex-row-reverse items-end gap-3 max-w-lg ml-auto">
+<div class="flex flex-col items-end gap-2 text-right">
+<div class="bg-surface-container-lowest text-on-surface p-5 message-mask-out shadow-sm border border-outline-variant/10">
+<p class="font-serif text-lg leading-relaxed italic">The grain on that paper is incredible. We should definitely feature these in the 'Heritage' collection next month.</p>
+</div>
+<div class="bg-surface-container-lowest text-on-surface p-5 message-mask-out shadow-sm border border-outline-variant/10">
+<p class="font-serif text-lg leading-relaxed italic">Are you free to scan them tomorrow?</p>
+</div>
+<span class="text-[9px] uppercase tracking-widest text-outline mr-2">14:15 · Read</span>
+</div>
+</div>
+<!-- Incoming Message -->
+<div class="flex items-end gap-3 max-w-lg">
+<div class="flex flex-col gap-2">
+<div class="bg-secondary-container text-on-secondary-container p-5 message-mask shadow-sm">
+<p class="font-serif text-lg leading-relaxed italic">Absolutely. I'll bring the original envelopes too. This light was just perfect for a quick shot, but the scans will capture everything.</p>
+</div>
+<span class="text-[9px] uppercase tracking-widest text-outline ml-2">Just now</span>
+</div>
+</div>
+</div>
+<!-- Message Input -->
+<div class="p-8 bg-surface/80 backdrop-blur-xl">
+<div class="relative flex items-center bg-surface-container-low rounded-3xl px-6 py-4 border-b-2 border-outline-variant/30 focus-within:border-primary transition-all shadow-sm">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface mr-4">add_circle</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-serif text-lg italic placeholder:text-outline-variant" placeholder="Write a message..." type="text"/>
+<div class="flex items-center gap-4 text-outline ml-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface">mood</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface">image</span>
+<button class="bg-on-background text-surface p-2 rounded-full flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Postmark Decoration -->
+<div class="fixed bottom-12 right-12 pointer-events-none select-none opacity-10 rotate-12">
+<div class="border-2 border-secondary rounded-full p-8 flex flex-col items-center justify-center">
+<span class="font-serif text-2xl italic text-secondary">FOLIO</span>
+<span class="text-[10px] uppercase tracking-[0.4em] text-secondary">Digital Archival</span>
+</div>
+</div>
+</body></html>

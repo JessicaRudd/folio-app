@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
+import { SideNavBar } from "@/components/layout/SideNavBar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,7 +30,20 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex bg-surface text-on-surface font-sans">
+        <SideNavBar />
+        <div className="flex-1 flex flex-col ml-64 min-h-screen">
+            <main className="p-0 flex-1 flex flex-col">
+                {children}
+            </main>
+        </div>
+      </body>
     </html>
   );
 }

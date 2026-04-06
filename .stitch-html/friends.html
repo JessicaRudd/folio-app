@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Friends Directory | Folio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ecefec",
+                        "on-secondary-container": "#46554b",
+                        "on-error": "#fff7f6",
+                        "error-container": "#fe8983",
+                        "on-secondary": "#ecfdef",
+                        "on-surface-variant": "#5a605e",
+                        "on-primary-fixed": "#3f3f3f",
+                        "on-secondary-fixed": "#344339",
+                        "secondary-dim": "#48574c",
+                        "primary-dim": "#535252",
+                        "surface-container-low": "#f2f4f2",
+                        "tertiary-container": "#f0f8cb",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-high": "#e5e9e6",
+                        "tertiary-fixed-dim": "#e2eabe",
+                        "primary-container": "#e4e2e1",
+                        "error": "#9f403d",
+                        "tertiary-fixed": "#f0f8cb",
+                        "on-error-container": "#752121",
+                        "tertiary": "#5b6240",
+                        "outline": "#767c79",
+                        "error-dim": "#4e0309",
+                        "surface-variant": "#dee4e0",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-dim": "#4f5635",
+                        "secondary-fixed": "#d6e7d9",
+                        "inverse-on-surface": "#9c9d9b",
+                        "primary-fixed": "#e4e2e1",
+                        "on-secondary-fixed-variant": "#505f55",
+                        "on-primary-fixed-variant": "#5c5b5b",
+                        "on-tertiary-fixed-variant": "#626a47",
+                        "secondary-fixed-dim": "#c8d9cb",
+                        "surface-dim": "#d4dcd8",
+                        "on-primary": "#faf7f6",
+                        "on-background": "#2d3432",
+                        "secondary-container": "#d6e7d9",
+                        "on-tertiary": "#f5fdd1",
+                        "surface-bright": "#f9f9f7",
+                        "surface-container-highest": "#dee4e0",
+                        "inverse-surface": "#0c0f0e",
+                        "background": "#f9f9f7",
+                        "outline-variant": "#adb3b0",
+                        "primary": "#5f5e5e",
+                        "primary-fixed-dim": "#d6d4d3",
+                        "on-primary-container": "#525151",
+                        "inverse-primary": "#ffffff",
+                        "secondary": "#536358",
+                        "on-tertiary-container": "#585f3d",
+                        "on-tertiary-fixed": "#464d2c",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#2d3432"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Newsreader', serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-background">
+<!-- Desktop Navigation Shell -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-[#f9f9f7] dark:bg-stone-950 border-r border-stone-200/15 dark:border-stone-800/15 flex-col pt-12 px-8 gap-y-6 z-50">
+<div class="font-serif text-3xl mb-8 text-stone-900 dark:text-stone-50">Folio</div>
+<p class="font-sans inter uppercase tracking-widest text-[10px] text-stone-400 mb-4">The Curated Gallery</p>
+<nav class="flex flex-col gap-y-6">
+<a class="font-sans inter uppercase tracking-widest text-xs transition-all duration-300 ease-in-out text-stone-400 dark:text-stone-600 hover:text-stone-600 dark:hover:text-stone-300 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">home</span> Home
+            </a>
+<a class="font-sans inter uppercase tracking-widest text-xs transition-all duration-300 ease-in-out text-stone-400 dark:text-stone-600 hover:text-stone-600 dark:hover:text-stone-300 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">explore</span> Explore
+            </a>
+<a class="font-sans inter uppercase tracking-widest text-xs transition-all duration-300 ease-in-out text-stone-900 dark:text-stone-50 border-b border-stone-900 dark:border-stone-50 pb-1 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">group</span> Friends
+            </a>
+<a class="font-sans inter uppercase tracking-widest text-xs transition-all duration-300 ease-in-out text-stone-400 dark:text-stone-600 hover:text-stone-600 dark:hover:text-stone-300 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">notifications</span> Notifications
+            </a>
+<a class="font-sans inter uppercase tracking-widest text-xs transition-all duration-300 ease-in-out text-stone-400 dark:text-stone-600 hover:text-stone-600 dark:hover:text-stone-300 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">person_2</span> Profile
+            </a>
+</nav>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-16 bg-[#f9f9f7]/80 dark:bg-stone-900/80 backdrop-blur-xl z-40">
+<div class="flex justify-between items-center px-6 h-full w-full max-w-screen-2xl mx-auto">
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-stone-400 text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-sm focus:ring-1 focus:ring-stone-300 transition-all outline-none" placeholder="Search curators..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-stone-500 hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined">tune</span>
+</button>
+<button class="text-stone-500 hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-stone-200">
+<img class="w-full h-full object-cover" data-alt="portrait of a creative professional man with glasses and a soft smile in a minimal studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFhtcUBWILhPhSHntp6ngstwPj4hi7Y9cfOZzeZ9QKcWa4J7q6UOIlsUtqZiGrSYfK5df4y1pBbNK7IlcBNWqn0QfgAK8gRHcm1kv5oUAexb5l_R1mOyy7Id1r_ckhvsFqyNrqGbNwSWP1LVBqNK1LsdSih776r7pqqhmmzQpU5ys3MAMk5Yq1RolwdE3J5JAzrBvwmtYMuVEZttzf_W5GqA0m83yL1c1cjTsceVakH0kClk8ce-muPlRcwziZAm9U7LVEmul8-bYW"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 md:pl-72 md:pr-12 max-w-screen-2xl mx-auto">
+<!-- Header Section -->
+<section class="mb-16">
+<h1 class="font-serif text-6xl md:text-8xl text-stone-900 tracking-tighter mb-4 leading-none italic">Fellow Curators</h1>
+<p class="text-stone-500 font-light text-lg max-w-xl">Connecting with the minds behind the most inspiring collections. Your directory of digital diarists and visual archivists.</p>
+</section>
+<!-- Featured Network Grid (Asymmetric) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-24">
+<!-- Person 1: Large Card -->
+<div class="md:col-span-7 group">
+<div class="bg-surface-container-low rounded-xl overflow-hidden p-8 transition-all hover:bg-surface-container duration-500">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="w-full md:w-1/2 aspect-[4/5] overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="fashion editorial portrait of a woman looking thoughtfully away, soft cinematic lighting, neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyhjfN5W8VhMXOJy-APA2G2FjK1-Mp98vOFgnOdxHQRqVbIBLoaWpVNHbrJMsYBCkUENdCfNcPgD5q4yjGrLvdK7XxH2SmDHQWPzYuYBpMM0Ljl2HXfJXOayrkE4O4mJwEb_Yo-F_30yd_vwbOPLiFGigNwogL86rxU6oB1ZUrWLntHu5yYceU0u8pTuOh3Y04kvVHQ0FgnqmAObSwtxyvTyfvNtJCkIxq5D9D3QX9sgPnwe0rWJW01bOIwZGax_AdRRo-iN6bj8sT"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-between h-full py-4">
+<div>
+<span class="font-sans text-[10px] uppercase tracking-widest text-stone-400 block mb-2">Editor-in-Chief</span>
+<h3 class="font-serif text-4xl mb-4">Elena Moretti</h3>
+<p class="text-stone-500 text-sm leading-relaxed mb-6 italic">"Seeking the architectural ghosts of Milan through a 35mm lens."</p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] rounded-full uppercase tracking-tighter text-stone-600">Minimalism</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] rounded-full uppercase tracking-tighter text-stone-600">Architecture</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-on-background text-surface text-xs font-medium rounded-full uppercase tracking-widest hover:opacity-90 transition-opacity">Message</button>
+<button class="px-6 py-2 border border-stone-300 text-stone-600 text-xs font-medium rounded-full uppercase tracking-widest hover:bg-stone-50 transition-colors">Following</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Person 2 & 3: Stacked Small -->
+<div class="md:col-span-5 flex flex-col gap-8">
+<!-- Curator Card -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center gap-6">
+<div class="h-24 w-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-surface">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="minimalist headshot of a man with short hair in a linen shirt, natural outdoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgNxyIJRCYejB5D1dDK5wqWaOpCPoNNbO3XK2u0qE1JtKuNWlQZjbUPs5zhcGqy1P4g5r0ZS6TAmSYOSJTWGdN1ht5t72rB3ApDfckK_KvaS02WXNILEX3upspTOJsPFklO-2D4gTflkfetOrcVJYxFrKD9yldsLihvS5DvBxMcnppL-KAb-wKaqU7Dt4Q4xcH7HWMDskn744J3nT4MFQAzltVSwqiRJFEuQ-ksSmWHgCpWZu6OuZydJKby6ewoMgpEe1kW0J8RFIP"/>
+</div>
+<div class="flex-1">
+<h4 class="font-serif text-2xl mb-1">Julian Thorne</h4>
+<p class="text-stone-500 text-xs mb-3 italic uppercase tracking-wide">Recent: The Brutalist Winter</p>
+<button class="text-on-background text-[10px] font-bold uppercase tracking-widest underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-colors">Follow Curator</button>
+</div>
+</div>
+<!-- Curator Card -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center gap-6">
+<div class="h-24 w-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-surface">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="vibrant portrait of a woman with curly hair laughing, golden hour light, blurred park background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS5ANsE4tmJfFimqIeYSborKYpiN4s6QlQfO4bYj--SGQvDmPxS09KX4yRmGCv9-Qa46WzCVbnX3AZaFJDALGdyUDV2WKylESXIyScnwkEFmYG9zLJej8MtogScIKwVXBxNOve3-fLbShIch903fvBGL7-huTfKOUjnRUH7X3SdzrT-y3Ljfa75VQHhMoWekBGnnkMn6H72Ny2YODAJGgyAAC63iOhsmYa0DTEtIql_JyA-XfywQRQpKpY3t3jBk-tjxoGSrrhUiHL"/>
+</div>
+<div class="flex-1">
+<h4 class="font-serif text-2xl mb-1">Sasha Kim</h4>
+<p class="text-stone-500 text-xs mb-3 italic uppercase tracking-wide">Recent: Neon Nocturnes</p>
+<button class="text-on-background text-[10px] font-bold uppercase tracking-widest underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-colors">Follow Curator</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Directory Section -->
+<section class="mb-24">
+<div class="flex justify-between items-end mb-8 border-b border-stone-200/40 pb-4">
+<h2 class="font-serif text-3xl">Active Circle</h2>
+<span class="text-[10px] uppercase tracking-widest text-stone-400">128 Curators</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Curator Item -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-full mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="artistic close-up profile of a person with unique features, soft shadows, warm neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL3b4zUa46oh4-sRINhvMARyaiz3iIYoJ2iAH0njIfhFosENi2FfGZkZ0B7ZswpraSStHec-69OQtRKonKVp66IMkr6d89XyelHilS-baHN5VXAhb7A_1_Jeo5-2y0-orDkc81PkfdVoV_-uUmeh6QpZhHcPSe32YVYz1YG3bZgECOB2Ro75SNIcP5B7em4p7zBFnoahpphm3udy21x1yPr40ctBsHTlWJ9dbqtW5U0p4lWq9aZwMoN2gnOEuEORlU1063h5SPoB4l"/>
+<div class="absolute inset-0 bg-stone-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">add</span>
+</div>
+</div>
+<h5 class="font-serif text-xl text-center mb-1">Liam Chen</h5>
+<p class="text-[10px] uppercase tracking-widest text-stone-400 text-center">Pacific Archives</p>
+</div>
+<!-- Curator Item -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-full mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="portrait of a woman in a high-fashion pose with dramatic lighting, soft grain texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABTHn-ddNpRCiRf44l5_ZXYE-MS5Uz_0hAwiMV1ZTJ0P-GD6yBqvTSyua0JTSvyvngrpZQLfns-LwcnArwZxv_0nCaTY2jV1Zy2O0u8C_Rv1zA37ecp3DumN2GFN4ZuPuIOJt7liw3poR_1_ihbus0M8yDb2IFZudf7mEeUyD2c1pH5dzVhOvBAIR4azCO0-AtzRvqTwcYbjdoTrk7LThcw3TI35vqrS8MjJP_cGaOfiQ8QCvFaxDHssntvYtSsbeb2cEIDyizySra"/>
+<div class="absolute inset-0 bg-stone-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">add</span>
+</div>
+</div>
+<h5 class="font-serif text-xl text-center mb-1">Amara Okafor</h5>
+<p class="text-[10px] uppercase tracking-widest text-stone-400 text-center">Earth &amp; Clay</p>
+</div>
+<!-- Curator Item -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-full mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="close up headshot of a woman with a calm expression, soft morning light in a clean interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxSZ3EIVQHw9tcXTE4TSH38Q8axP2WJ_0D5Zsagbkc4paMFnmqMP4CKl1qTzaXbOMDn8QtnW4w_G-N30KOOGB-CxoElSxzVya48fgOIlS89cW_XgRfCrnb0xl1ulVPPW5jf8Y40lE7pcIZP5D1C9hjGd6KsQcA7kOVPCxYfgVMUJ5BXhwvBfylNvKThMvmLFXZly1zunkOq7PZAvM_EE_bgirQzL5HNCSuCb5MsVzUmQOoVtVheU6Syy0sYUzw9lzy13zVrv2kFIRI"/>
+<div class="absolute inset-0 bg-stone-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">add</span>
+</div>
+</div>
+<h5 class="font-serif text-xl text-center mb-1">Sophie Vales</h5>
+<p class="text-[10px] uppercase tracking-widest text-stone-400 text-center">Linen &amp; Light</p>
+</div>
+</div>
+</section>
+<!-- Suggested Curators (Horizontal Scroll Style) -->
+<section class="bg-secondary-container/30 -mx-6 px-6 py-16 rounded-3xl">
+<div class="max-w-screen-2xl mx-auto">
+<div class="mb-10">
+<h2 class="font-serif text-3xl mb-2">New Perspectives</h2>
+<p class="text-stone-500 text-sm">Discover curators whose collections match your aesthetic.</p>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
+<!-- Suggestion 1 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border border-stone-100">
+<img class="w-full h-full object-cover" data-alt="professional man smiling softly, minimal office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwmVAOx5F6c7rdWdXmc_dt28tCoX04FJEr60oHT09mzyqm5rQXmC0P6479Kcap1EFIndLwF3aZnLIDtQzE5ll2ipwpmUJCivL2GOxoytuElkhS_dT9i_BPYMn2UXkP3jDBU1gH4lr-iKWFFie7iei8k7eHrxeZ-Qitle4gS9KdKbE_NzFPDPnqR8gHgpXSnVMGADVerRqnnqu0k3f1DbdA67d8ggX3BYLFvLetXOfcBTEO8HFdDaIfzYq8QHm0sAu86a6w0E2yQfG7"/>
+</div>
+<h6 class="font-serif text-lg mb-1">David Park</h6>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest mb-4">Tokyo Street</p>
+<button class="w-full py-2 bg-secondary text-surface text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-secondary-dim transition-colors">Follow</button>
+</div>
+<!-- Suggestion 2 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border border-stone-100">
+<img class="w-full h-full object-cover" data-alt="woman looking directly at camera with neutral expression, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-am3xxhASCRGdD1HctSX6VuYtR15G7QGqmeF8emmGfDX079tlgtBtmUcF6-2FIycQ1LLS90ZVcXMuDPLdb_7HpJrMIm3OEgzVcxLylFC6BOIMa5bWgfFDzWUVzKubFHjocxHg5NvkgGnTqY44WSPFYEVlKkUt8SBLnDFjH_zH7SaGpix_fbKiwsj4vv30tB_0TNp0vPkNB8C1urQqusYs29cUBJuwjTsG3aKnyras7LZB02_OHRLvVwc2SxC95ZA7V4deaSsGWY_V"/>
+</div>
+<h6 class="font-serif text-lg mb-1">Ines Roux</h6>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest mb-4">Parisian Mornings</p>
+<button class="w-full py-2 bg-secondary text-surface text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-secondary-dim transition-colors">Follow</button>
+</div>
+<!-- Suggestion 3 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border border-stone-100">
+<img class="w-full h-full object-cover" data-alt="young woman with natural hair and soft makeup, minimal lifestyle lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3giy_qCIF9xwckFcF-ehC_uuTWL4WXRMyCo-UBXdq2tJ5SK80_lLB5610Td1PNKMsiES3oGiUwS6PFqWcN3J0ehj1Sdeu8a57C1zcQ36usQr1nZgguuwc-0vym9JU7nyj_6X5Y9-mvGjtNbMZQN6qPRVc-ZrNt1mzL4TQJ8cLTNpiKK5eWNl4R77eaBe9SBO3g2HrvsCP43vbVetBdSib0vLTj965JEtjCtrwpl6gJ9CCMR8qdRtg9CwiOaFf4lg6WkLRAKUH5A3q"/>
+</div>
+<h6 class="font-serif text-lg mb-1">Zara Loft</h6>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest mb-4">Industrial Softness</p>
+<button class="w-full py-2 bg-secondary text-surface text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-secondary-dim transition-colors">Follow</button>
+</div>
+<!-- Suggestion 4 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border border-stone-100">
+<img class="w-full h-full object-cover" data-alt="middle aged man with a beard looking thoughtfully away" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5UyBZN6XqBve9yT8lmUVqc7IKvYo-utg_tbJwvIeUatyVeecydJDG5SZrafpb7zwZaCQBDHfBVcc2YcLRnHHr2DeWTyov2FMGz2u8qhG-L0ZAUVTW8m4JEk8BuOzRZDFUBmLmSqwNzOWMnmoxeVbdGH8sYjkNVbRbIy8ZS-Qr6WOfzaLCtrNr3l54VpB8DgxvXod4rWZKoliSVBJiVFhG7BRZuPtN15juG7vxd8-b0wfCINCKEIJdeFF5zaFm46sqPUZboxIppSYb"/>
+</div>
+<h6 class="font-serif text-lg mb-1">Marcus Thorne</h6>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest mb-4">Desert Modernism</p>
+<button class="w-full py-2 bg-secondary text-surface text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-secondary-dim transition-colors">Follow</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#f9f9f7]/95 backdrop-blur-lg flex items-center justify-around px-4 z-50 border-t border-stone-200/20">
+<button class="flex flex-col items-center text-stone-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[8px] uppercase tracking-tighter mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center text-stone-400">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[8px] uppercase tracking-tighter mt-1">Explore</span>
+</button>
+<button class="flex flex-col items-center text-stone-900">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[8px] uppercase tracking-tighter mt-1 font-bold">Friends</span>
+</button>
+<button class="flex flex-col items-center text-stone-400">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-[8px] uppercase tracking-tighter mt-1">Inbox</span>
+</button>
+<button class="flex flex-col items-center text-stone-400">
+<span class="material-symbols-outlined">person_2</span>
+<span class="text-[8px] uppercase tracking-tighter mt-1">Profile</span>
+</button>
+</nav>
+<!-- FAB (Suppressed on this specific focused directory page per logic, but shown here for UI completeness of the 'Gallery' feel) -->
+<!-- Removed as per "Contextual FAB Suppression" rule: suppress FAB on Details/Directory screens -->
+</body></html>

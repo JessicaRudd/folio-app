@@ -1,5 +1,5 @@
 import React from "react";
-import { GlassNav } from "@/components/layout/GlassNav";
+import { TopAppBar } from "@/components/layout/TopAppBar";
 import Link from "next/link";
 
 export default async function ChatInterface({
@@ -7,11 +7,11 @@ export default async function ChatInterface({
 }: {
    params: Promise<{ chatId: string }>
 }) {
-   const { chatId } = await params;
+   await params;
 
    return (
       <div className="min-h-screen bg-surface flex flex-col font-sans text-on-surface">
-         <GlassNav />
+         <TopAppBar />
          
          <main className="flex-1 flex flex-col p-4 md:p-8 pt-32 lg:pt-32 max-w-3xl mx-auto w-full h-[100dvh]">
             <header className="flex items-center gap-6 mb-8 pb-8 border-b border-outline-variant/15">
@@ -46,7 +46,7 @@ export default async function ChatInterface({
                <div className="flex gap-4 max-w-[85%] self-end">
                   <div className="bg-surface-container-high p-5 rounded-3xl rounded-br-sm border border-outline-variant/10">
                      <p className="text-sm font-sans text-on-surface leading-relaxed">
-                        I knew you'd appreciate the negative space. They do such a great job with lighting.
+                        I knew you&apos;d appreciate the negative space. They do such a great job with lighting.
                      </p>
                   </div>
                </div>
