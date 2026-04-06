@@ -45,12 +45,16 @@ The home feed currently sorts by `createdAt` desc. Future ranking could incorpor
 ---
 
 ### Private Profile Invite Links
-**Status:** Architecture planned, UI not built.
+**Status:** Architecture decided, V1.1 — token-based URL access deferred.
 
-**Plan:**
-- Generate a signed, time-limited invite token stored in Firestore under `/users/{uid}/invites/{token}`.
-- Visiting `/invite/{token}` resolves the curator and allows the visitor to follow even if the profile is private.
-- Tokens expire after 7 days or N uses.
+**Decided model:**
+- `privateToken` field on `UserProfile` — a stable UUID with no expiration by default.
+- Curators can **rotate** the token (invalidating all previously shared links).
+- Curators can **revoke individual access** from users who were explicitly granted access.
+- Visiting `/curator/{uid}?key={privateToken}` grants access to the curator's private (non-personal) content.
+- Token validation must be done server-side (Next.js API route or Server Component) since Firestore rules cannot validate URL query params.
+
+**V1 behaviour (current):** Private profiles are only visible to their owner. Token URL validation is not yet implemented.
 
 ---
 
@@ -104,12 +108,26 @@ The `/curator/[id]` profile page should allow the profile owner to toggle indivi
 
 ## 📦 Albums
 
-**Status:** Not started — no data model yet.
+**Status:** 🚧 In progress.
 
-**Plan:**
-- Collection: `/albums/{albumId}`
-- Fields: `creatorId`, `title`, `description`, `coverImageUrl`, `isPublic`, `postcardIds[]`, `createdAt`
-- Albums appear on curator profile pages and can be shared independently.
+**Implemented:**
+- `Album` data model with `isPublic: false` by default (even for public profiles)
+- "Loose Leaves" default album auto-created per curator
+- Albums CRUD in `service.ts`
+- Album selector + 3-tier privacy picker in Creator Studio
+- Album tabs on curator profile page
+- Album detail page at `/curator/{id}/album/{albumId}`
+- Personal token-based sharing link at `/v/{token}`
+
+**Remaining V1:**
+- Inline postcard re-organization (drag postcards between albums from profile page)
+- Album cover image upload
+- Album description editing
+- Album-level public toggle from profile page (currently only in Creator Studio)
+
+**V2:**
+- Phone number grants for Personal-tier sharing (deferred — requires Twilio or Firebase Phone lookup)
+- Token URL validation for private profile links (see Private Profile Invite Links above)
 
 ---
 

@@ -2,25 +2,73 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createPostcard, uploadFile } from "@/lib/firebase/service";
+import {
+  createPostcard,
+  uploadFile,
+  getUserAlbums,
+  createAlbum,
+  Album,
+} from "@/lib/firebase/service";
 import { useAuth } from "@/lib/contexts/AuthContext";
+
+type PrivacyTier = "public" | "private" | "personal";
+
+const PRIVACY_OPTIONS: {
+  id: PrivacyTier;
+  label: string;
+  icon: string;
+  desc: string;
+}[] = [
+  {
+    id: "public",
+    label: "Public",
+    icon: "public",
+    desc: "Visible to all visitors",
+  },
+  {
+    id: "private",
+    label: "Private",
+    icon: "lock",
+    desc: "Visible with your profile link",
+  },
+  {
+    id: "personal",
+    label: "Personal",
+    icon: "lock_person",
+    desc: "Invite-only access",
+  },
+];
 
 export default function CreatorPage() {
   const { user, profile, loading } = useAuth();
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [isPublishing, setIsPublishing] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  
-  // Form State
+
+  // Form state
   const [title, setTitle] = useState("Morning in Paris");
-  const [content, setContent] = useState("The light here feels like a quiet conversation between the stones and the sky...");
+  const [content, setContent] = useState(
+    "The light here feels like a quiet conversation between the stones and the sky..."
+  );
   const [location, setLocation] = useState("Le Marais, Paris");
   const [category, setCategory] = useState("Memory");
   const [atmosphere, setAtmosphere] = useState("Ethereal");
-  const [isPublic, setIsPublic] = useState(false);
-  const [imageUrl, setImageUrl] = useState("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop");
+  const [imageUrl, setImageUrl] = useState(
+    "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop"
+  );
+
+  // Privacy tier
+  const [privacyTier, setPrivacyTier] = useState<PrivacyTier>("private");
+
+  // Album selection
+  const [albums, setAlbums] = useState<Album[]>([]);
+  const [selectedAlbumId, setSelectedAlbumId] = useState<string | "loose_leaves" | "new">(
+    "loose_leaves"
+  );
+  const [newAlbumTitle, setNewAlbumTitle] = useState("");
+  const [albumsLoading, setAlbumsLoading] = useState(false);
 
   // Redirect if not logged in
   useEffect(() => {
@@ -29,11 +77,20 @@ export default function CreatorPage() {
     }
   }, [user, loading, router]);
 
+  // Load user's albums
+  useEffect(() => {
+    if (!user) return;
+    setAlbumsLoading(true);
+    getUserAlbums(user.uid)
+      .then(setAlbums)
+      .catch(console.error)
+      .finally(() => setAlbumsLoading(false));
+  }, [user]);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setSelectedFile(file);
-      // Create a preview URL
       const previewUrl = URL.createObjectURL(file);
       setImageUrl(previewUrl);
     }
@@ -41,15 +98,27 @@ export default function CreatorPage() {
 
   const handlePublish = async () => {
     if (!user || !title || !content) return;
-    
+
     setIsPublishing(true);
     try {
       let finalImageUrl = imageUrl;
-      
-      // Upload the file if one was selected
+
       if (selectedFile) {
         finalImageUrl = await uploadFile(selectedFile, user.uid);
       }
+
+      // Resolve albumId
+      let albumId: string | null = null;
+      if (selectedAlbumId === "new" && newAlbumTitle.trim()) {
+        const newAlbum = await createAlbum({
+          creatorId: user.uid,
+          title: newAlbumTitle.trim(),
+        });
+        albumId = newAlbum.id;
+      } else if (selectedAlbumId !== "loose_leaves") {
+        albumId = selectedAlbumId;
+      }
+      // selectedAlbumId === 'loose_leaves' → albumId stays null
 
       await createPostcard({
         creatorId: user.uid,
@@ -59,11 +128,13 @@ export default function CreatorPage() {
         category,
         location,
         atmosphere,
-        isPublic
+        isPublic: privacyTier === "public",
+        isPersonal: privacyTier === "personal",
+        albumId,
       });
-      
-      router.push("/");
-      router.refresh(); 
+
+      router.push(`/curator/${user.uid}`);
+      router.refresh();
     } catch (error) {
       console.error("Failed to publish postcard:", error);
       alert("Failed to publish. Please check console.");
@@ -75,17 +146,21 @@ export default function CreatorPage() {
   if (loading || !user) {
     return (
       <div className="flex-1 flex items-center justify-center">
-        <div className="font-serif italic text-outline animate-pulse">Entering the studio...</div>
+        <div className="font-serif italic text-outline animate-pulse">
+          Entering the studio...
+        </div>
       </div>
     );
   }
 
+  const activeTier = PRIVACY_OPTIONS.find((p) => p.id === privacyTier)!;
+
   return (
     <>
-      {/* TopAppBar - Custom for Creator */}
+      {/* Custom Header */}
       <header className="docked full-width top-0 sticky z-40 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-12 py-6 border-b border-outline-variant/10">
         <div className="flex items-center gap-6">
-          <button 
+          <button
             onClick={() => router.back()}
             className="material-symbols-outlined text-outline hover:text-on-surface transition-colors"
           >
@@ -102,32 +177,27 @@ export default function CreatorPage() {
             />
           </div>
         </div>
+
         <h1 className="font-serif text-2xl font-bold tracking-tight text-on-surface">
           Drafting Postcard
         </h1>
+
+        {/* Privacy indicator + Publish */}
         <div className="flex items-center gap-4 text-on-surface">
-          {/* Privacy Toggle In Header */}
-          <div className="flex items-center gap-3 bg-surface-container-low/50 px-4 py-2 rounded-full border border-outline-variant/20 mr-4">
+          <div className="flex items-center gap-2 bg-surface-container-low/50 px-4 py-2 rounded-full border border-outline-variant/20">
             <span className="material-symbols-outlined text-sm text-outline">
-              {isPublic ? 'public' : 'lock'}
+              {activeTier.icon}
             </span>
             <span className="text-[10px] uppercase font-bold tracking-widest text-outline">
-              {isPublic ? 'Public' : 'Private'}
+              {activeTier.label}
             </span>
-            <button
-              onClick={() => setIsPublic(!isPublic)}
-              className={`w-8 h-4 rounded-full transition-colors relative flex items-center px-0.5 ${isPublic ? 'bg-secondary' : 'bg-outline-variant/40'}`}
-            >
-              <div className={`w-3 h-3 bg-white rounded-full transition-transform ${isPublic ? 'translate-x-4' : 'translate-x-0'}`} />
-            </button>
           </div>
-          <button className="hover:opacity-70 transition-opacity p-2">
-            <span className="material-symbols-outlined">tune</span>
-          </button>
-          <button 
+          <button
             onClick={handlePublish}
             disabled={isPublishing}
-            className={`bg-on-background text-surface px-8 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg active:scale-95 ${isPublishing ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90'}`}
+            className={`bg-on-background text-surface px-8 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg active:scale-95 ${
+              isPublishing ? "opacity-50 cursor-not-allowed" : "hover:opacity-90"
+            }`}
           >
             {isPublishing ? "Publishing..." : "Publish"}
           </button>
@@ -137,42 +207,47 @@ export default function CreatorPage() {
       {/* Main Content */}
       <div className="px-12 py-12 max-w-7xl mx-auto flex-1 w-full">
         <div className="grid grid-cols-12 gap-12">
-          {/* Left: Asymmetric Postcard Preview */}
+          {/* Left: Postcard Preview */}
           <div className="col-span-12 lg:col-span-7">
-            <div className="bg-surface-container-low rounded-xl overflow-hidden shadow-[0_24px_48px_-12px_rgba(45,52,50,0.08)] relative group cursor-pointer"
-                 onClick={() => fileInputRef.current?.click()}>
-              {/* Hidden File Input */}
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                className="hidden" 
+            <div
+              className="bg-surface-container-low rounded-xl overflow-hidden shadow-[0_24px_48px_-12px_rgba(45,52,50,0.08)] relative group cursor-pointer"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <input
+                type="file"
+                ref={fileInputRef}
+                className="hidden"
                 accept="image/*"
                 onChange={handleFileChange}
               />
-              
-              {/* Postmark Decoration */}
+
+              {/* Postmark */}
               <div className="absolute top-8 right-8 z-10 pointer-events-none opacity-40 -rotate-6">
                 <div className="border-2 border-secondary rounded-full w-20 h-20 flex items-center justify-center text-secondary font-serif italic text-center p-2 leading-none uppercase text-xs font-bold">
-                  {location.split(',')[0]}
+                  {location.split(",")[0]}
                 </div>
               </div>
-              
+
               {/* Image Canvas */}
               <div className="aspect-[4/5] bg-surface-dim relative group">
                 <img
                   className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
                   alt={content}
                   src={imageUrl}
-                  onError={() => setImageUrl("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop")}
+                  onError={() =>
+                    setImageUrl(
+                      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop"
+                    )
+                  }
                 />
-                
-                {/* Upload Overlay */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center text-white backdrop-blur-sm">
-                  <span className="material-symbols-outlined text-4xl mb-2">add_a_photo</span>
-                  <span className="text-xs font-bold uppercase tracking-widest">Change Visual</span>
+                  <span className="material-symbols-outlined text-4xl mb-2">
+                    add_a_photo
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-widest">
+                    Change Visual
+                  </span>
                 </div>
-
-                {/* Floating Location Badge */}
                 <div className="absolute bottom-6 left-6 flex items-center gap-2 bg-surface/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm">
                   <span className="material-symbols-outlined text-sm text-secondary">
                     location_on
@@ -183,7 +258,7 @@ export default function CreatorPage() {
                 </div>
               </div>
 
-              {/* Caption Overlay (Preview) */}
+              {/* Caption Preview */}
               <div className="p-10 bg-surface border-t border-outline-variant/10">
                 <p className="font-serif text-3xl leading-relaxed text-on-surface italic mb-4">
                   &quot;{content || "Your narrative begins here..."}&quot;
@@ -202,9 +277,9 @@ export default function CreatorPage() {
             </div>
           </div>
 
-          {/* Right: Editorial Controls */}
-          <div className="col-span-12 lg:col-span-5 flex flex-col gap-10">
-            {/* Title Editor */}
+          {/* Right: Controls */}
+          <div className="col-span-12 lg:col-span-5 flex flex-col gap-8">
+            {/* Title */}
             <section className="space-y-4">
               <label className="text-[10px] uppercase tracking-widest text-outline font-bold">
                 The Label
@@ -217,41 +292,165 @@ export default function CreatorPage() {
               />
             </section>
 
-            {/* Privacy Setting */}
-            <div className="pt-6">
-              <div className="flex items-center justify-between p-6 bg-surface-container-highest/20 rounded-xl border border-outline-variant/10">
-                <div className="space-y-1">
-                  <h4 className="text-sm font-semibold text-on-surface">Public Postcard</h4>
-                  <p className="text-[10px] text-outline uppercase tracking-wider">Visible to guest visitors</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsPublic(!isPublic)}
-                  className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${isPublic ? 'bg-secondary' : 'bg-outline-variant/40'}`}
-                >
-                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${isPublic ? 'translate-x-6' : 'translate-x-0'}`} />
-                </button>
+            {/* ── COLLECTION (Album Selector) ── */}
+            <section className="p-6 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
+                  Collection
+                </h3>
+                <span className="material-symbols-outlined text-secondary">
+                  collections_bookmark
+                </span>
               </div>
-            </div>
+
+              <p className="text-[10px] text-outline uppercase tracking-wider">
+                Organise into an album, or leave in Loose Leaves
+              </p>
+
+              <div className="space-y-2">
+                {/* Loose Leaves (default) */}
+                <button
+                  onClick={() => setSelectedAlbumId("loose_leaves")}
+                  className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all flex items-center gap-3 ${
+                    selectedAlbumId === "loose_leaves"
+                      ? "bg-on-background text-surface"
+                      : "bg-surface-container-highest/40 text-on-surface-variant hover:bg-surface-container-highest/60"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-base">
+                    yard
+                  </span>
+                  <span>Loose Leaves</span>
+                  <span className="ml-auto text-[10px] uppercase tracking-widest opacity-60">
+                    default
+                  </span>
+                </button>
+
+                {/* Existing albums */}
+                {albumsLoading ? (
+                  <div className="h-10 bg-surface-container-highest/20 rounded-lg animate-pulse" />
+                ) : (
+                  albums
+                    .filter((a) => !a.isDefault)
+                    .map((album) => (
+                      <button
+                        key={album.id}
+                        onClick={() => setSelectedAlbumId(album.id)}
+                        className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all flex items-center gap-3 ${
+                          selectedAlbumId === album.id
+                            ? "bg-on-background text-surface"
+                            : "bg-surface-container-highest/40 text-on-surface-variant hover:bg-surface-container-highest/60"
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-base">
+                          photo_album
+                        </span>
+                        <span className="truncate">{album.title}</span>
+                      </button>
+                    ))
+                )}
+
+                {/* New album button */}
+                <button
+                  onClick={() =>
+                    setSelectedAlbumId(
+                      selectedAlbumId === "new" ? "loose_leaves" : "new"
+                    )
+                  }
+                  className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all flex items-center gap-3 border border-dashed ${
+                    selectedAlbumId === "new"
+                      ? "border-secondary text-secondary"
+                      : "border-outline-variant/40 text-outline hover:border-outline hover:text-on-surface-variant"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-base">
+                    add
+                  </span>
+                  <span>New Album...</span>
+                </button>
+
+                {/* Inline new album name input */}
+                {selectedAlbumId === "new" && (
+                  <div className="pl-2">
+                    <input
+                      autoFocus
+                      className="w-full bg-transparent border-b border-outline-variant/50 focus:border-secondary outline-none text-sm py-2 px-1 text-on-surface placeholder:text-outline transition-colors"
+                      placeholder="Album name..."
+                      value={newAlbumTitle}
+                      onChange={(e) => setNewAlbumTitle(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          setSelectedAlbumId("loose_leaves");
+                          setNewAlbumTitle("");
+                        }
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* ── PRIVACY TIER ── */}
+            <section className="p-6 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
+                  Visibility
+                </h3>
+                <span className="material-symbols-outlined text-secondary">
+                  {activeTier.icon}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                {PRIVACY_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    onClick={() => setPrivacyTier(option.id)}
+                    className={`flex flex-col items-center gap-1.5 px-3 py-4 rounded-xl text-center transition-all ${
+                      privacyTier === option.id
+                        ? "bg-on-background text-surface shadow-md"
+                        : "bg-surface-container-highest/40 text-on-surface-variant hover:bg-surface-container-highest/60"
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-lg">
+                      {option.icon}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest leading-none">
+                      {option.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="text-[10px] text-outline uppercase tracking-wider text-center">
+                {activeTier.desc}
+              </p>
+
+              {/* Personal tier — hint */}
+              {privacyTier === "personal" && (
+                <div className="bg-secondary-container/30 rounded-lg p-3 text-[10px] text-on-secondary-container/70 leading-relaxed">
+                  A private sharing link will be generated after publishing.
+                  You can also grant access by email or username from your
+                  profile.
+                </div>
+              )}
+            </section>
 
             {/* Caption Editor */}
             <section className="space-y-4">
               <label className="text-[10px] uppercase tracking-widest text-outline font-bold block">
                 The Narrative
               </label>
-              <div className="relative">
-                <textarea
-                  className="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-on-background outline-none transition-colors resize-none font-serif text-2xl leading-relaxed p-0 placeholder:text-surface-dim text-on-surface"
-                  placeholder="Write your digital ephemera..."
-                  rows={4}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                ></textarea>
-              </div>
+              <textarea
+                className="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-on-background outline-none transition-colors resize-none font-serif text-2xl leading-relaxed p-0 placeholder:text-surface-dim text-on-surface"
+                placeholder="Write your digital ephemera..."
+                rows={4}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+              />
             </section>
 
-            {/* Image URL / Selection Info */}
-            <section className="p-8 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
+            {/* Visual Asset */}
+            <section className="p-6 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
                   Visual Asset
@@ -260,32 +459,34 @@ export default function CreatorPage() {
                   image
                 </span>
               </div>
-              <div className="space-y-4">
-                <button 
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-3 px-4 bg-surface-container-lowest border border-dashed border-outline-variant rounded-lg text-xs font-bold text-outline hover:border-on-surface transition-colors flex items-center justify-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-sm">cloud_upload</span>
-                  {selectedFile ? selectedFile.name : "Select Local Image"}
-                </button>
-                <div className="flex items-center gap-4">
-                    <div className="h-px flex-1 bg-outline-variant/20"></div>
-                    <span className="text-[10px] text-outline font-bold uppercase tracking-widest">or</span>
-                    <div className="h-px flex-1 bg-outline-variant/20"></div>
-                </div>
-                <input
-                  className="w-full bg-surface-container-lowest py-2 px-3 outline-none text-xs text-outline border border-outline-variant/30 rounded-lg"
-                  type="text"
-                  placeholder="Paste direct Image URL..."
-                  value={selectedFile ? "" : imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  disabled={!!selectedFile}
-                />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full py-3 px-4 bg-surface-container-lowest border border-dashed border-outline-variant rounded-lg text-xs font-bold text-outline hover:border-on-surface transition-colors flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-sm">
+                  cloud_upload
+                </span>
+                {selectedFile ? selectedFile.name : "Select Local Image"}
+              </button>
+              <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-outline-variant/20" />
+                <span className="text-[10px] text-outline font-bold uppercase tracking-widest">
+                  or
+                </span>
+                <div className="h-px flex-1 bg-outline-variant/20" />
               </div>
+              <input
+                className="w-full bg-surface-container-lowest py-2 px-3 outline-none text-xs text-outline border border-outline-variant/30 rounded-lg"
+                type="text"
+                placeholder="Paste direct Image URL..."
+                value={selectedFile ? "" : imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                disabled={!!selectedFile}
+              />
             </section>
 
-            {/* Location Tagging */}
-            <section className="p-8 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
+            {/* Location */}
+            <section className="p-6 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
                   Location Tag
@@ -295,7 +496,9 @@ export default function CreatorPage() {
                 </span>
               </div>
               <div className="bg-surface-container-lowest rounded-lg p-3 flex items-center gap-3 border border-outline-variant/20 shadow-inner">
-                <span className="material-symbols-outlined text-outline">map</span>
+                <span className="material-symbols-outlined text-outline">
+                  map
+                </span>
                 <input
                   className="bg-transparent border-none outline-none text-sm font-medium w-full"
                   type="text"
@@ -305,8 +508,8 @@ export default function CreatorPage() {
               </div>
             </section>
 
-            {/* Atmosphere Selection */}
-            <section className="p-8 bg-surface-container-low rounded-xl space-y-6 shadow-sm">
+            {/* Atmosphere */}
+            <section className="p-6 bg-surface-container-low rounded-xl space-y-6 shadow-sm">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
                   Atmosphere
@@ -316,19 +519,21 @@ export default function CreatorPage() {
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {["Ethereal", "Stark", "Quiet", "Melancholy", "Vibrant"].map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => setAtmosphere(tag)}
-                    className={`px-4 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest transition-all ${
-                      atmosphere === tag 
-                        ? 'bg-on-background text-surface' 
-                        : 'bg-surface-container-highest text-on-surface/60 hover:bg-surface-container-highest/80'
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                ))}
+                {["Ethereal", "Stark", "Quiet", "Melancholy", "Vibrant"].map(
+                  (tag) => (
+                    <button
+                      key={tag}
+                      onClick={() => setAtmosphere(tag)}
+                      className={`px-4 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest transition-all ${
+                        atmosphere === tag
+                          ? "bg-on-background text-surface"
+                          : "bg-surface-container-highest text-on-surface/60 hover:bg-surface-container-highest/80"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  )
+                )}
               </div>
             </section>
           </div>

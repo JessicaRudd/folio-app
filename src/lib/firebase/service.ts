@@ -28,9 +28,29 @@ export interface Postcard {
   atmosphere: string;
   createdAt: any;
   dateStr?: string;
-  isPublic: boolean; // Default to false
+  isPublic: boolean;        // Default false
+  isPersonal: boolean;      // Default false; overrides isPublic
+  albumId: string | null;   // null = "Loose Leaves" (unorganized)
+  personalToken?: string;   // UUID for /v/{token} personal sharing
+  grantedUserIds: string[]; // UIDs with explicit personal access
   likesCount: number;
   commentCount: number;
+}
+
+export interface Album {
+  id: string;
+  creatorId: string;
+  title: string;
+  description?: string;
+  coverImageUrl?: string;
+  isDefault: boolean;       // true = "Loose Leaves" auto-album
+  isPublic: boolean;        // ALWAYS false by default, even for public profiles
+  isPersonal: boolean;      // Default false
+  personalToken?: string;   // UUID for /v/{token} personal sharing
+  grantedUserIds: string[]; // UIDs with explicit personal access
+  postcardCount: number;
+  createdAt: any;
+  updatedAt: any;
 }
 
 export interface UserProfile {
@@ -206,10 +226,15 @@ export async function getUserPostcards(uid: string): Promise<Postcard[]> {
 /**
  * Create a new postcard
  */
-export async function createPostcard(data: Omit<Postcard, "id" | "createdAt" | "likesCount" | "commentCount">) {
+export async function createPostcard(
+  data: Omit<Postcard, "id" | "createdAt" | "likesCount" | "commentCount" | "personalToken" | "grantedUserIds">
+) {
   const postcardsRef = collection(db, "postcards");
   const docRef = await addDoc(postcardsRef, {
     ...data,
+    albumId: data.albumId ?? null,
+    isPersonal: data.isPersonal ?? false,
+    grantedUserIds: [],
     likesCount: 0,
     commentCount: 0,
     createdAt: serverTimestamp()
@@ -287,4 +312,181 @@ export async function getNewPerspectivesCurators(
     .map(d => ({ uid: d.id, ...d.data() } as UserProfile))
     .filter(u => u.uid !== currentUid)
     .slice(0, count);
+}// ===== ALBUM FUNCTIONS =====
+
+/**
+ * Generate a UUID token for personal/private sharing links
+ */
+export function generateToken(): string {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  // Fallback for environments without crypto.randomUUID
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+/**
+ * Create a new album. Albums are ALWAYS private by default.
+ */
+export async function createAlbum(
+  data: Pick<Album, "creatorId" | "title"> & Partial<Pick<Album, "description" | "isDefault">>
+): Promise<Album> {
+  const albumsRef = collection(db, "albums");
+  const docRef = await addDoc(albumsRef, {
+    creatorId: data.creatorId,
+    title: data.title,
+    description: data.description ?? "",
+    coverImageUrl: "",
+    isDefault: data.isDefault ?? false,
+    isPublic: false,   // ALWAYS private by default
+    isPersonal: false,
+    grantedUserIds: [],
+    postcardCount: 0,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  const newDoc = await getDoc(docRef);
+  return { id: docRef.id, ...newDoc.data() } as Album;
+}
+
+/**
+ * Get or auto-create the "Loose Leaves" default album for a curator.
+ * Called when a user first publishes a postcard without selecting an album.
+ */
+export async function getOrCreateLooseLeavesAlbum(uid: string): Promise<Album> {
+  const albumsRef = collection(db, "albums");
+  const q = query(
+    albumsRef,
+    where("creatorId", "==", uid),
+    where("isDefault", "==", true),
+    limit(1)
+  );
+  const snapshot = await getDocs(q);
+
+  if (!snapshot.empty) {
+    return { id: snapshot.docs[0].id, ...snapshot.docs[0].data() } as Album;
+  }
+
+  // Create it if it doesn't exist
+  return createAlbum({ creatorId: uid, title: "Loose Leaves", isDefault: true });
+}
+
+/**
+ * Fetch all albums for a curator, ordered by default first, then creation date.
+ * Visibility filtering is caller's responsibility (owner sees all, visitors see only public).
+ */
+export async function getUserAlbums(uid: string): Promise<Album[]> {
+  const albumsRef = collection(db, "albums");
+  const q = query(
+    albumsRef,
+    where("creatorId", "==", uid),
+    orderBy("createdAt", "asc")
+  );
+  const snapshot = await getDocs(q);
+  const albums = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Album));
+  // Ensure Loose Leaves / default album is always first
+  return [
+    ...albums.filter(a => a.isDefault),
+    ...albums.filter(a => !a.isDefault),
+  ];
+}
+
+/**
+ * Fetch a single album by ID
+ */
+export async function getAlbumById(albumId: string): Promise<Album | null> {
+  const docRef = doc(db, "albums", albumId);
+  const snapshot = await getDoc(docRef);
+  if (!snapshot.exists()) return null;
+  return { id: snapshot.id, ...snapshot.data() } as Album;
+}
+
+/**
+ * Fetch all postcards in a specific album.
+ * Pass albumId = null to fetch "Loose Leaves" (uncategorized) postcards.
+ */
+export async function getAlbumPostcards(
+  creatorId: string,
+  albumId: string | null
+): Promise<Postcard[]> {
+  const postcardsRef = collection(db, "postcards");
+  const q = query(
+    postcardsRef,
+    where("creatorId", "==", creatorId),
+    where("albumId", "==", albumId),  // null matches null
+    orderBy("createdAt", "desc")
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Postcard));
+}
+
+/**
+ * Move a postcard to a different album (or back to Loose Leaves with null).
+ */
+export async function addPostcardToAlbum(
+  postcardId: string,
+  albumId: string | null
+): Promise<void> {
+  const postcardRef = doc(db, "postcards", postcardId);
+  await updateDoc(postcardRef, { albumId });
+}
+
+/**
+ * Update an album's metadata
+ */
+export async function updateAlbum(
+  albumId: string,
+  data: Partial<Pick<Album, "title" | "description" | "coverImageUrl" | "isPublic" | "isPersonal">>
+): Promise<void> {
+  const albumRef = doc(db, "albums", albumId);
+  await updateDoc(albumRef, { ...data, updatedAt: serverTimestamp() });
+}
+
+/**
+ * Grant personal access to a postcard or album by UID.
+ * V2 will resolve email/username to UID via an API route.
+ */
+export async function grantPersonalAccess(
+  targetId: string,
+  collectionName: "postcards" | "albums",
+  uid: string
+): Promise<void> {
+  const ref = doc(db, collectionName, targetId);
+  const snapshot = await getDoc(ref);
+  if (!snapshot.exists()) return;
+
+  const current: string[] = snapshot.data().grantedUserIds ?? [];
+  if (!current.includes(uid)) {
+    await updateDoc(ref, { grantedUserIds: [...current, uid] });
+  }
+}
+
+/**
+ * Revoke personal access from a postcard or album for a specific UID.
+ */
+export async function revokePersonalAccess(
+  targetId: string,
+  collectionName: "postcards" | "albums",
+  uid: string
+): Promise<void> {
+  const ref = doc(db, collectionName, targetId);
+  const snapshot = await getDoc(ref);
+  if (!snapshot.exists()) return;
+
+  const current: string[] = snapshot.data().grantedUserIds ?? [];
+  await updateDoc(ref, { grantedUserIds: current.filter(id => id !== uid) });
+}
+
+/**
+ * Generate and store a personal sharing token on an album or postcard.
+ * Returns the token (used to build the /v/{token} URL).
+ */
+export async function generateAndStorePersonalToken(
+  targetId: string,
+  collectionName: "postcards" | "albums"
+): Promise<string> {
+  const token = generateToken();
+  const ref = doc(db, collectionName, targetId);
+  await updateDoc(ref, { personalToken: token });
+  return token;
 }
