@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db } from "@/lib/firebase/client";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot, updateDoc } from "firebase/firestore";
 import { UserProfile } from "@/lib/firebase/service";
 
 interface AuthContextType {
@@ -26,24 +26,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       setUser(user);
       
       if (user) {
-        // Fetch the Firestore profile for the authenticated user
-        const docRef = doc(db, "users", user.uid);
-        const snapshot = await getDoc(docRef);
-        if (snapshot.exists()) {
-          setProfile(snapshot.data() as UserProfile);
-        }
+        // Use onSnapshot for real-time profile updates
+        const userRef = doc(db, "users", user.uid);
+        const unsubscribeProfile = onSnapshot(userRef, (snapshot) => {
+          if (snapshot.exists()) {
+            setProfile(snapshot.data() as UserProfile);
+          }
+          setLoading(false);
+        });
+
+        return () => {
+          unsubscribeProfile();
+        };
       } else {
         setProfile(null);
+        setLoading(false);
       }
-      
-      setLoading(false);
     });
 
-    return () => unsubscribe();
+    return () => unsubscribeAuth();
   }, []);
 
   return (

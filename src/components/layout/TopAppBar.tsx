@@ -31,7 +31,7 @@ export function TopAppBar() {
         {user ? (
           <div className="flex items-center gap-4">
             <Link 
-              href={`/curator/${user.uid}`}
+              href="/settings"
               className="text-outline hover:text-on-surface transition-opacity"
               title="Settings"
             >

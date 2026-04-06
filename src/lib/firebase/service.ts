@@ -9,9 +9,10 @@ import {
   limit, 
   addDoc,
   serverTimestamp,
-  Timestamp
+  Timestamp,
+  updateDoc
 } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes, getDownloadURL, uploadBytesResumable, StorageError, UploadTaskSnapshot } from "firebase/storage";
 import { db, storage } from "./client";
 
 export interface Postcard {
@@ -38,18 +39,39 @@ export interface UserProfile {
     followers: number;
     following: number;
   };
+  createdAt: string;
 }
 
 /**
- * Upload a file to Firebase Storage and return its public URL
+ * Upload a file to Firebase Storage with progress tracking
  */
-export async function uploadFile(file: File, userId: string): Promise<string> {
-  const fileExtension = file.name.split('.').pop();
+export async function uploadFile(
+  file: File | Blob, 
+  userId: string, 
+  onProgress?: (progress: number) => void
+): Promise<string> {
+  const fileExtension = (file instanceof File ? file.name : "jpeg").split('.').pop();
   const fileName = `${Date.now()}.${fileExtension}`;
   const storageRef = ref(storage, `postcards/${userId}/${fileName}`);
   
-  await uploadBytes(storageRef, file);
-  return getDownloadURL(storageRef);
+  const uploadTask = uploadBytesResumable(storageRef, file);
+
+  return new Promise((resolve, reject) => {
+    uploadTask.on(
+      "state_changed",
+      (snapshot) => {
+        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        if (onProgress) onProgress(progress);
+      },
+      (error) => {
+        reject(error);
+      },
+      async () => {
+        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+        resolve(downloadURL);
+      }
+    );
+  });
 }
 
 /**
