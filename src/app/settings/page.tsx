@@ -20,6 +20,8 @@ export default function SettingsPage() {
   const [photoURL, setPhotoURL] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [isPublic, setIsPublic] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Initialize form
@@ -28,6 +30,7 @@ export default function SettingsPage() {
       setDisplayName(profile.displayName || "");
       setBio(profile.bio || "");
       setPhotoURL(profile.photoURL || "");
+      setIsPublic(profile.isPublic || false);
     }
   }, [profile]);
 
@@ -50,11 +53,28 @@ export default function SettingsPage() {
    * Simple client-side compression using Canvas
    * Downscales image to max 1200px while maintaining aspect ratio
    */
-  const compressImage = async (file: File): Promise<Blob> => {
+  const compressImage = async (file: File): Promise<Blob | File> => {
+    // Smart-Skip: If the file is already small (under 500KB), skip compression
+    if (file.size < 500 * 1024) {
+      console.log("Image is small enough, skipping compression.");
+      return file;
+    }
+
     return new Promise((resolve) => {
       const img = new Image();
-      img.src = URL.createObjectURL(file);
+      const objectUrl = URL.createObjectURL(file);
+      
+      // Safety timeout: 10 seconds to decode and resize
+      const timeout = setTimeout(() => {
+        console.warn("Optimization timed out, falling back to original file.");
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      }, 10000);
+
+      img.src = objectUrl;
+      
       img.onload = () => {
+        clearTimeout(timeout);
         const MAX_WIDTH = 1200;
         const MAX_HEIGHT = 1200;
         let width = img.width;
@@ -79,9 +99,17 @@ export default function SettingsPage() {
         ctx?.drawImage(img, 0, 0, width, height);
 
         canvas.toBlob((blob) => {
+          URL.revokeObjectURL(objectUrl);
           if (blob) resolve(blob);
           else resolve(file);
         }, "image/jpeg", 0.85); // 85% quality JPEG
+      };
+
+      img.onerror = () => {
+        clearTimeout(timeout);
+        URL.revokeObjectURL(objectUrl);
+        console.error("Compression failed at decode, falling back.");
+        resolve(file);
       };
     });
   };
@@ -98,8 +126,12 @@ export default function SettingsPage() {
       // 1. Upload new photo if selected
       if (file) {
         setUploadProgress(0);
-        // Compress first
+        
+        // Optimizing phase
+        setIsOptimizing(true);
         const optimizedBlob = await compressImage(file);
+        setIsOptimizing(false);
+        
         // Upload with progress tracking
         finalPhotoURL = await uploadFile(optimizedBlob, user.uid, (p) => {
           setUploadProgress(Math.round(p));
@@ -110,7 +142,8 @@ export default function SettingsPage() {
       await updateUserProfile(user.uid, {
         displayName,
         bio,
-        photoURL: finalPhotoURL
+        photoURL: finalPhotoURL,
+        isPublic
       });
 
       setSuccess(true);
@@ -200,6 +233,23 @@ export default function SettingsPage() {
                     onChange={(e) => setBio(e.target.value)}
                   />
                 </div>
+
+                {/* Privacy Setting */}
+                <div className="pt-6">
+                  <div className="flex items-center justify-between p-6 bg-surface-container-highest/20 rounded-xl border border-outline-variant/10">
+                    <div className="space-y-1">
+                      <h4 className="text-sm font-semibold text-on-surface">Public Profile</h4>
+                      <p className="text-[10px] text-outline uppercase tracking-wider">Visible to guest visitors</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsPublic(!isPublic)}
+                      className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${isPublic ? 'bg-secondary' : 'bg-outline-variant/40'}`}
+                    >
+                      <div className={`w-4 h-4 bg-white rounded-full transition-transform ${isPublic ? 'translate-x-6' : 'translate-x-0'}`} />
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* Status Messages */}
@@ -222,9 +272,11 @@ export default function SettingsPage() {
                   className={`flex-1 bg-on-background text-surface py-4 rounded-full text-sm font-bold uppercase tracking-widest hover:opacity-90 transition-all active:scale-[0.98] shadow-lg ${loading ? 'opacity-50' : ''}`}
                 >
                   {loading 
-                    ? uploadProgress > 0 
-                      ? `Syncing... ${uploadProgress}%` 
-                      : "Optimizing..." 
+                    ? isOptimizing 
+                      ? "Optimizing..." 
+                      : uploadProgress > 0 
+                        ? `Syncing... ${uploadProgress}%` 
+                        : "Preparing Sync..." 
                     : "Save Changes"
                   }
                 </button>

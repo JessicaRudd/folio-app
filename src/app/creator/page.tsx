@@ -19,6 +19,7 @@ export default function CreatorPage() {
   const [location, setLocation] = useState("Le Marais, Paris");
   const [category, setCategory] = useState("Memory");
   const [atmosphere, setAtmosphere] = useState("Ethereal");
+  const [isPublic, setIsPublic] = useState(false);
   const [imageUrl, setImageUrl] = useState("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop");
 
   // Redirect if not logged in
@@ -57,7 +58,8 @@ export default function CreatorPage() {
         imageUrl: finalImageUrl,
         category,
         location,
-        atmosphere
+        atmosphere,
+        isPublic
       });
       
       router.push("/");
@@ -104,6 +106,21 @@ export default function CreatorPage() {
           Drafting Postcard
         </h1>
         <div className="flex items-center gap-4 text-on-surface">
+          {/* Privacy Toggle In Header */}
+          <div className="flex items-center gap-3 bg-surface-container-low/50 px-4 py-2 rounded-full border border-outline-variant/20 mr-4">
+            <span className="material-symbols-outlined text-sm text-outline">
+              {isPublic ? 'public' : 'lock'}
+            </span>
+            <span className="text-[10px] uppercase font-bold tracking-widest text-outline">
+              {isPublic ? 'Public' : 'Private'}
+            </span>
+            <button
+              onClick={() => setIsPublic(!isPublic)}
+              className={`w-8 h-4 rounded-full transition-colors relative flex items-center px-0.5 ${isPublic ? 'bg-secondary' : 'bg-outline-variant/40'}`}
+            >
+              <div className={`w-3 h-3 bg-white rounded-full transition-transform ${isPublic ? 'translate-x-4' : 'translate-x-0'}`} />
+            </button>
+          </div>
           <button className="hover:opacity-70 transition-opacity p-2">
             <span className="material-symbols-outlined">tune</span>
           </button>
@@ -199,6 +216,23 @@ export default function CreatorPage() {
                 onChange={(e) => setTitle(e.target.value)}
               />
             </section>
+
+            {/* Privacy Setting */}
+            <div className="pt-6">
+              <div className="flex items-center justify-between p-6 bg-surface-container-highest/20 rounded-xl border border-outline-variant/10">
+                <div className="space-y-1">
+                  <h4 className="text-sm font-semibold text-on-surface">Public Postcard</h4>
+                  <p className="text-[10px] text-outline uppercase tracking-wider">Visible to guest visitors</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsPublic(!isPublic)}
+                  className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${isPublic ? 'bg-secondary' : 'bg-outline-variant/40'}`}
+                >
+                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${isPublic ? 'translate-x-6' : 'translate-x-0'}`} />
+                </button>
+              </div>
+            </div>
 
             {/* Caption Editor */}
             <section className="space-y-4">

@@ -18,7 +18,7 @@ export function SideNavBar() {
 
   const links = [
     { name: "Home", href: "/", icon: "home" },
-    { name: "Explore", href: "/friends", icon: "explore" },
+    { name: "Explore", href: "/explore", icon: "explore" },
     { name: "Notifications", href: "/notifications", icon: "notifications" },
     { name: "Messages", href: "/messages", icon: "chat" },
     { name: "Profile", href: user ? `/curator/${user.uid}` : "/login", icon: "person" },
