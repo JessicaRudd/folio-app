@@ -1,12 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createPostcard } from "@/lib/firebase/service";
+import { createPostcard, uploadFile } from "@/lib/firebase/service";
+import { useAuth } from "@/lib/contexts/AuthContext";
 
 export default function CreatorPage() {
+  const { user, profile, loading } = useAuth();
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  
   const [isPublishing, setIsPublishing] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   
   // Form State
   const [title, setTitle] = useState("Morning in Paris");
@@ -16,22 +21,45 @@ export default function CreatorPage() {
   const [atmosphere, setAtmosphere] = useState("Ethereal");
   const [imageUrl, setImageUrl] = useState("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop");
 
+  // Redirect if not logged in
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedFile(file);
+      // Create a preview URL
+      const previewUrl = URL.createObjectURL(file);
+      setImageUrl(previewUrl);
+    }
+  };
+
   const handlePublish = async () => {
-    if (!title || !content) return;
+    if (!user || !title || !content) return;
     
     setIsPublishing(true);
     try {
+      let finalImageUrl = imageUrl;
+      
+      // Upload the file if one was selected
+      if (selectedFile) {
+        finalImageUrl = await uploadFile(selectedFile, user.uid);
+      }
+
       await createPostcard({
-        creatorId: "elena_moretti", // Hardcoded for demo
+        creatorId: user.uid,
         title,
         content,
-        imageUrl,
+        imageUrl: finalImageUrl,
         category,
         location,
         atmosphere
       });
       
-      // Redirect to home or the new postcard
       router.push("/");
       router.refresh(); 
     } catch (error) {
@@ -41,6 +69,14 @@ export default function CreatorPage() {
       setIsPublishing(false);
     }
   };
+
+  if (loading || !user) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="font-serif italic text-outline animate-pulse">Entering the studio...</div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -86,7 +122,17 @@ export default function CreatorPage() {
         <div className="grid grid-cols-12 gap-12">
           {/* Left: Asymmetric Postcard Preview */}
           <div className="col-span-12 lg:col-span-7">
-            <div className="bg-surface-container-low rounded-xl overflow-hidden shadow-[0_24px_48px_-12px_rgba(45,52,50,0.08)] relative group">
+            <div className="bg-surface-container-low rounded-xl overflow-hidden shadow-[0_24px_48px_-12px_rgba(45,52,50,0.08)] relative group cursor-pointer"
+                 onClick={() => fileInputRef.current?.click()}>
+              {/* Hidden File Input */}
+              <input 
+                type="file" 
+                ref={fileInputRef} 
+                className="hidden" 
+                accept="image/*"
+                onChange={handleFileChange}
+              />
+              
               {/* Postmark Decoration */}
               <div className="absolute top-8 right-8 z-10 pointer-events-none opacity-40 -rotate-6">
                 <div className="border-2 border-secondary rounded-full w-20 h-20 flex items-center justify-center text-secondary font-serif italic text-center p-2 leading-none uppercase text-xs font-bold">
@@ -95,13 +141,20 @@ export default function CreatorPage() {
               </div>
               
               {/* Image Canvas */}
-              <div className="aspect-[4/5] bg-surface-dim relative">
+              <div className="aspect-[4/5] bg-surface-dim relative group">
                 <img
-                  className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
                   alt={content}
                   src={imageUrl}
                   onError={() => setImageUrl("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2000&auto=format&fit=crop")}
                 />
+                
+                {/* Upload Overlay */}
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center text-white backdrop-blur-sm">
+                  <span className="material-symbols-outlined text-4xl mb-2">add_a_photo</span>
+                  <span className="text-xs font-bold uppercase tracking-widest">Change Visual</span>
+                </div>
+
                 {/* Floating Location Badge */}
                 <div className="absolute bottom-6 left-6 flex items-center gap-2 bg-surface/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm">
                   <span className="material-symbols-outlined text-sm text-secondary">
@@ -114,7 +167,7 @@ export default function CreatorPage() {
               </div>
 
               {/* Caption Overlay (Preview) */}
-              <div className="p-10 bg-surface">
+              <div className="p-10 bg-surface border-t border-outline-variant/10">
                 <p className="font-serif text-3xl leading-relaxed text-on-surface italic mb-4">
                   &quot;{content || "Your narrative begins here..."}&quot;
                 </p>
@@ -163,7 +216,7 @@ export default function CreatorPage() {
               </div>
             </section>
 
-            {/* Image URL Editor */}
+            {/* Image URL / Selection Info */}
             <section className="p-8 bg-surface-container-low rounded-xl space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-on-surface">
@@ -173,13 +226,26 @@ export default function CreatorPage() {
                   image
                 </span>
               </div>
-              <div className="bg-surface-container-lowest rounded-lg p-3 flex items-center gap-3">
+              <div className="space-y-4">
+                <button 
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full py-3 px-4 bg-surface-container-lowest border border-dashed border-outline-variant rounded-lg text-xs font-bold text-outline hover:border-on-surface transition-colors flex items-center justify-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-sm">cloud_upload</span>
+                  {selectedFile ? selectedFile.name : "Select Local Image"}
+                </button>
+                <div className="flex items-center gap-4">
+                    <div className="h-px flex-1 bg-outline-variant/20"></div>
+                    <span className="text-[10px] text-outline font-bold uppercase tracking-widest">or</span>
+                    <div className="h-px flex-1 bg-outline-variant/20"></div>
+                </div>
                 <input
-                  className="bg-transparent border-none outline-none text-xs font-medium w-full text-outline"
+                  className="w-full bg-surface-container-lowest py-2 px-3 outline-none text-xs text-outline border border-outline-variant/30 rounded-lg"
                   type="text"
-                  placeholder="Image URL..."
-                  value={imageUrl}
+                  placeholder="Paste direct Image URL..."
+                  value={selectedFile ? "" : imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
+                  disabled={!!selectedFile}
                 />
               </div>
             </section>
@@ -194,7 +260,7 @@ export default function CreatorPage() {
                   near_me
                 </span>
               </div>
-              <div className="bg-surface-container-lowest rounded-lg p-3 flex items-center gap-3">
+              <div className="bg-surface-container-lowest rounded-lg p-3 flex items-center gap-3 border border-outline-variant/20 shadow-inner">
                 <span className="material-symbols-outlined text-outline">map</span>
                 <input
                   className="bg-transparent border-none outline-none text-sm font-medium w-full"
@@ -231,23 +297,6 @@ export default function CreatorPage() {
                 ))}
               </div>
             </section>
-          </div>
-        </div>
-      </div>
-
-      {/* Decorative Stamp Floating (Bottom Left) */}
-      <div className="fixed bottom-12 left-64 ml-12 z-50 pointer-events-none select-none hidden lg:block">
-        <div className="rotate-12 opacity-20 filter grayscale">
-          <div className="w-32 h-32 rounded-full border-4 border-dashed border-on-surface flex items-center justify-center p-2">
-            <div className="border-2 border-on-surface rounded-full w-full h-full flex flex-col items-center justify-center text-center">
-              <span className="text-[8px] font-bold tracking-[0.2em] uppercase">
-                Authentic Digital
-              </span>
-              <span className="font-serif italic text-sm">Folio</span>
-              <span className="text-[8px] font-bold tracking-[0.2em] uppercase">
-                Archive
-              </span>
-            </div>
           </div>
         </div>
       </div>

@@ -1,8 +1,14 @@
+"use client";
+
 import React from "react";
+import { useAuth } from "@/lib/contexts/AuthContext";
+import Link from "next/link";
 
 export function TopAppBar() {
+  const { user, profile, loading } = useAuth();
+
   return (
-    <header className="docked full-width top-0 sticky z-40 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-12 py-6">
+    <header className="docked full-width top-0 sticky z-40 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-12 py-6 border-b border-outline-variant/5">
       <div className="flex items-center gap-4 flex-1">
         <div className="relative w-full max-w-md">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">
@@ -16,23 +22,42 @@ export function TopAppBar() {
         </div>
       </div>
       <div className="flex items-center gap-6">
-        <button className="text-on-surface hover:opacity-70 transition-opacity">
+        <button className="text-outline hover:text-on-surface transition-opacity">
           <span className="material-symbols-outlined" data-icon="tune">
             tune
           </span>
         </button>
-        <button className="text-on-surface hover:opacity-70 transition-opacity">
-          <span className="material-symbols-outlined" data-icon="settings">
-            settings
-          </span>
-        </button>
-        <div className="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
-          <img
-            className="w-full h-full object-cover"
-            alt="User profile"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw0P8f9n44Y_hDrSUcLUO-jfTvsb02XleWYqe2Bj8hrQK5EJOMzVoNlQG5ouHrdK-Leq3RJNTW8aXUnfX-Fwek-cswavJTVph322cLCV5QeFrzPveJp0CwCNsKJQt2O_dNQYPcVpFnpiCiQWM1RAZoQT-aGqhJLhACYPCAVEXutpJLossS7SvZ7S74QyAMNZEnzYY4NntE9-XUeO5nU9p9wP4xfCiPvivz4zgy76YDTJdP8DlV0Vnir9Q3kF_TH4DMw_CBXnaCi331"
-          />
-        </div>
+        
+        {user ? (
+          <div className="flex items-center gap-4">
+            <Link 
+              href={`/curator/${user.uid}`}
+              className="text-outline hover:text-on-surface transition-opacity"
+              title="Settings"
+            >
+              <span className="material-symbols-outlined">settings</span>
+            </Link>
+            <div className="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20 shadow-sm">
+              <img
+                className="w-full h-full object-cover"
+                alt={profile?.displayName || "User"}
+                src={profile?.photoURL || user.photoURL || `https://ui-avatars.com/api/?name=${user.email}&background=random`}
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${user.email}&background=random`;
+                }}
+              />
+            </div>
+          </div>
+        ) : (
+          !loading && (
+            <Link 
+              href="/login" 
+              className="px-4 py-1.5 bg-on-surface text-surface text-xs font-bold rounded-full hover:opacity-90 transition-all"
+            >
+              SIGN IN
+            </Link>
+          )
+        )}
       </div>
     </header>
   );

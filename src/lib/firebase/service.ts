@@ -11,7 +11,8 @@ import {
   serverTimestamp,
   Timestamp
 } from "firebase/firestore";
-import { db } from "./client";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { db, storage } from "./client";
 
 export interface Postcard {
   id: string;
@@ -37,6 +38,18 @@ export interface UserProfile {
     followers: number;
     following: number;
   };
+}
+
+/**
+ * Upload a file to Firebase Storage and return its public URL
+ */
+export async function uploadFile(file: File, userId: string): Promise<string> {
+  const fileExtension = file.name.split('.').pop();
+  const fileName = `${Date.now()}.${fileExtension}`;
+  const storageRef = ref(storage, `postcards/${userId}/${fileName}`);
+  
+  await uploadBytes(storageRef, file);
+  return getDownloadURL(storageRef);
 }
 
 /**
@@ -104,4 +117,11 @@ export async function createPostcard(data: Omit<Postcard, "id" | "createdAt">) {
     createdAt: serverTimestamp()
   });
   return docRef.id;
+}
+/**
+ * Update user profile
+ */
+export async function updateUserProfile(uid: string, data: Partial<UserProfile>) {
+  const userRef = doc(db, "users", uid);
+  await updateDoc(userRef, data);
 }

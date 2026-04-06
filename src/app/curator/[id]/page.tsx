@@ -11,16 +11,18 @@ interface PageProps {
 export default async function CuratorProfilePage({ params }: PageProps) {
   const { id } = await params;
   
-  // In a real app, 'me' would resolve to the logged-in user's UID
-  // For this demo, we'll default 'me' to 'elena_moretti' if it matches the mock ID pattern
-  const targetId = id === "me" ? "elena_moretti" : id;
-  
-  const profile = await getUserProfile(targetId);
-  const postcards = await getUserPostcards(targetId);
+  const profile = await getUserProfile(id);
+  const postcards = await getUserPostcards(id);
 
   if (!profile) {
     notFound();
   }
+
+  const formatDate = (timestamp: any) => {
+    if (!timestamp) return "Recent";
+    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
 
   return (
     <>
@@ -31,7 +33,7 @@ export default async function CuratorProfilePage({ params }: PageProps) {
           <img
             alt={profile.bio}
             className="w-full h-full object-cover grayscale opacity-90 transition-all duration-700 hover:grayscale-0"
-            src={postcards[0]?.imageUrl || "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop"}
+            src={postcards[0]?.imageUrl || profile.photoURL || "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
         </section>
@@ -40,22 +42,15 @@ export default async function CuratorProfilePage({ params }: PageProps) {
         <section className="max-w-6xl mx-auto px-6 -mt-32 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-end gap-8 pb-12">
             <div className="flex-1 space-y-6">
-              <div className="flex items-center gap-4">
-                <h1 className="text-6xl lg:text-[4.5rem] font-serif text-on-surface leading-tight tracking-tight">
-                  {profile.displayName}
-                </h1>
-                {id === "me" && (
-                  <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] uppercase tracking-widest font-bold rounded-full">
-                    Own Folio
-                  </span>
-                )}
-              </div>
+              <h1 className="text-6xl lg:text-[4.5rem] font-serif text-on-surface leading-tight tracking-tight">
+                {profile.displayName}
+              </h1>
               <p className="max-w-md text-xl font-serif italic text-on-surface-variant leading-relaxed">
                 &quot;{profile.bio}&quot;
               </p>
               <div className="flex gap-8 items-center pt-2">
                 <div className="flex flex-col">
-                  <span className="text-2xl font-serif text-on-surface">{profile.stats.postcards}</span>
+                  <span className="text-2xl font-serif text-on-surface">{postcards.length || profile.stats.postcards}</span>
                   <span className="text-[10px] uppercase tracking-widest font-label text-on-surface/50">
                     Postcards
                   </span>
@@ -69,7 +64,7 @@ export default async function CuratorProfilePage({ params }: PageProps) {
               </div>
             </div>
             <div className="flex gap-4 pb-4">
-              <button className="px-8 py-3 bg-on-background text-surface text-sm font-label font-medium rounded-full hover:opacity-90 transition-opacity">
+              <button className="px-8 py-3 bg-on-background text-surface text-sm font-label font-medium rounded-full hover:opacity-90 transition-opacity shadow-lg">
                 Follow
               </button>
               <button className="px-8 py-3 bg-surface-container-high text-on-surface text-sm font-label font-medium rounded-full hover:bg-surface-container-highest transition-colors">
@@ -97,14 +92,14 @@ export default async function CuratorProfilePage({ params }: PageProps) {
                     key={post.id}
                     id={post.id}
                     title={post.title}
-                    category={post.category.toUpperCase()}
-                    date={post.dateStr || "Unknown Date"}
+                    category={(post.category || "General").toUpperCase()}
+                    date={formatDate(post.createdAt)}
                     imageSrc={post.imageUrl}
                     imageAlt={post.title}
-                    postmark={`POSTMARK 0${index + 1}`}
+                    postmark={(post.location || "Folio Archive").split(',')[0]}
                     aspectRatio="aspect-[4/5]"
                     colSpan="col-span-12 md:col-span-6 lg:col-span-4"
-                    customClasses={index === 1 ? "md:translate-y-12" : ""}
+                    customClasses={index % 3 === 1 ? "md:translate-y-12" : ""}
                   />
                 ))
               ) : (

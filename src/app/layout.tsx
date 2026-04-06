@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SideNavBar } from "@/components/layout/SideNavBar";
+import { AuthProvider } from "@/lib/contexts/AuthContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,12 +38,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex bg-surface text-on-surface font-sans">
-        <SideNavBar />
-        <div className="flex-1 flex flex-col ml-64 min-h-screen">
+        <AuthProvider>
+          <SideNavBar />
+          <div className="flex-1 flex flex-col ml-64 min-h-screen">
             <main className="p-0 flex-1 flex flex-col">
-                {children}
+              {children}
             </main>
-        </div>
+          </div>
+        </AuthProvider>
       </body>
     </html>
   );
